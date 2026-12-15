@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* -------- Mobile nav toggle -------- */
   var toggle = document.getElementById("navToggle");
@@ -181,41 +180,5 @@
     rueckrufBox.addEventListener("input", updateRueckruf);
     rueckrufBox.addEventListener("change", updateRueckruf);
     updateRueckruf();
-  }
-
-  /* -------- Scroll reveal (Unterseiten) -------- */
-  var revealEls = document.querySelectorAll("[data-reveal]");
-  if (revealEls.length) {
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealEls.forEach(function (el) { el.classList.add("is-in"); });
-    } else {
-      document.documentElement.classList.add("js-reveal");
-      var reveal = function (el) {
-        var delay = el.getAttribute("data-reveal-delay");
-        if (delay) el.style.transitionDelay = delay + "ms";
-        el.classList.add("is-in");
-      };
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              reveal(entry.target);
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-      );
-      revealEls.forEach(function (el) { io.observe(el); });
-
-      window.setTimeout(function () {
-        revealEls.forEach(function (el) {
-          if (!el.classList.contains("is-in")) {
-            el.style.transitionDelay = "0ms";
-            el.classList.add("is-in");
-          }
-        });
-      }, 2500);
-    }
   }
 })();
