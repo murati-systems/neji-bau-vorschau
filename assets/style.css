@@ -1617,6 +1617,9 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
   .klick-kopf, .klick-schritt:not(.klick-ende) { display: none; }
   .klick-ende[hidden] { display: grid; min-height: 0; }
 }
+/* Skript konnte nicht laden: dieselben Direktlinks wie ganz ohne Skript */
+.skript-fehlt :is(.klick-kopf, .klick-schritt:not(.klick-ende)) { display: none; }
+.skript-fehlt .klick-ende[hidden] { display: grid; min-height: 0; }
 @media (min-width: 900px) { .klick-bild { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 :root[data-schrift="3"] body { font-size: calc(var(--text-faktor) * 1.05rem); }
 @media (min-width: 1001px) {
@@ -1633,3 +1636,4 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 .footer-legal { display: flex; flex-wrap: wrap; }
 .section .shell > * { min-width: 0; }
 .cta-inline-row .btn, .btn-ghost { max-width: 100%; white-space: normal; }
+.bild-hinweis { margin-top: 1rem; color: var(--steel); font-size: 0.95rem; }

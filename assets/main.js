@@ -130,7 +130,7 @@
     var warten;
     bahn.addEventListener("scroll", function () {
       clearTimeout(warten);
-      warten = setTimeout(function () { if (dialog.open) zeige(Math.round(bahn.scrollLeft / bahn.clientWidth)); }, 80);
+      warten = setTimeout(function () { if (dialog.open && bahn.clientWidth) zeige(Math.round(bahn.scrollLeft / bahn.clientWidth)); }, 80);
     }, { passive: true });
     grossLinks.forEach(function (link, nr) {
       link.addEventListener("click", function (e) {

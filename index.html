@@ -235,6 +235,7 @@
         <span>Renovierung und Innenausbau</span></a></li>
       
     </ul>
+    <p class="bild-hinweis">Beispielbilder, mit KI erstellt. Echte Baustellen sehen Sie gleich darunter.</p>
   </div>
 </section>
 
@@ -243,6 +244,7 @@
   <div class="shell">
     <div class="section-head">
       <h2 class="h-section" id="ref-heading">Arbeit, die man sehen darf</h2>
+      <p class="head-lead">Echte Fotos von unseren Baustellen.</p>
     </div>
     <div class="arbeiten-fotos">
       
@@ -442,7 +444,7 @@
 
 <!-- 5. WAND: baut sich beim Scrollen auf (KI-Bilder, im Impressum so benannt) -->
 <link rel="stylesheet" href="/neji-bau-vorschau/assets/wand.css">
-<script>if (!matchMedia("(prefers-reduced-motion: reduce), (max-height: 560px)").matches) document.documentElement.classList.add("wand-js");</script>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce), (max-height: 640px)").matches) document.documentElement.classList.add("wand-js");</script>
 <section class="wand-szene wandszene" id="wand" aria-labelledby="wand-heading">
   <div class="wand-sticky">
     <div class="wand-raster">
@@ -711,7 +713,7 @@ Fotos schicke ich gleich mit.</div>
   </div>
 </section>
 
-<script src="/neji-bau-vorschau/assets/anfrage.js" defer></script>
+<script src="/neji-bau-vorschau/assets/anfrage.js" defer onerror="document.documentElement.classList.add('skript-fehlt')"></script>
 
 
 <!-- 8. ARCHITEKTEN -->
