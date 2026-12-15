@@ -1623,3 +1623,6 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
   .kopf-plan img { -webkit-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 34%, #000 48%, transparent 68%); mask: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 34%, #000 48%, transparent 68%); }
 }
 @media (max-height: 480px) and (max-width: 999px) { .kopf-oben { min-height: 0; } }
+
+/* Rechner-Hinweis: runder Knopf */
+.btn-rund { border-radius: 999px; }
