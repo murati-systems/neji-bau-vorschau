@@ -85,31 +85,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  /* -------- Wandschichten (Startseite) -------- */
-  var wandBtns = document.querySelectorAll("[data-wand-btn]");
-  var wandItems = document.querySelectorAll("[data-wand-item]");
-  if (wandBtns.length && wandItems.length) {
-    document.documentElement.classList.add("js-wand");
-    var setActiveLayer = function (activeIdx) {
-      wandBtns.forEach(function (btn, idx) {
-        btn.setAttribute("aria-pressed", idx === activeIdx ? "true" : "false");
-      });
-      wandItems.forEach(function (item, idx) {
-        var active = idx === activeIdx;
-        item.classList.toggle("is-active", active);
-        if (active) item.removeAttribute("aria-hidden");
-        else item.setAttribute("aria-hidden", "true");
-      });
-    };
-
-    setActiveLayer(0);
-    wandBtns.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        setActiveLayer(idx);
-      });
-    });
-  }
-
   /* -------- Fotos groß, zum Wischen -------- */
   var grossLinks = Array.from(document.querySelectorAll("a[data-gross]"));
   if (grossLinks.length && window.HTMLDialogElement) {

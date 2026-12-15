@@ -440,69 +440,68 @@
   </div>
 </section>
 
-<!-- 5. WANDSCHICHTEN -->
-<section class="wand" aria-labelledby="wand-heading">
-  <div class="shell">
-    <div class="wand-head">
-      
-      <h2 id="wand-heading">Was in Ihrer Wand steckt</h2>
-      <p>Tippen Sie auf eine Schicht.</p>
-      
+<!-- 5. WAND: baut sich beim Scrollen auf (KI-Bilder, im Impressum so benannt) -->
+<link rel="stylesheet" href="/neji-bau-vorschau/assets/wand.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce), (max-height: 560px)").matches) document.documentElement.classList.add("wand-js");</script>
+<section class="wand-szene wandszene" id="wand" aria-labelledby="wand-heading">
+  <div class="wand-sticky">
+    <div class="wand-raster">
+      <div class="wand-buehne" data-wand-stage='{ "layer-1-staenderwerk": "/neji-bau-vorschau/assets/bilder/layer-1-staenderwerk-ac5d2660.webp", "layer-2-daemmung": "/neji-bau-vorschau/assets/bilder/layer-2-daemmung-c9a10d08.webp", "layer-3a-platte-innen": "/neji-bau-vorschau/assets/bilder/layer-3a-platte-innen-b9951941.webp", "layer-3b-platte-aussen": "/neji-bau-vorschau/assets/bilder/layer-3b-platte-aussen-b0d958b7.webp", "layer-4-spachtelung": "/neji-bau-vorschau/assets/bilder/layer-4-spachtelung-ceaa18b7.webp", "layer-5-fertig": "/neji-bau-vorschau/assets/bilder/layer-5-fertig-23333ef0.webp" }'>
+        <div class="wand-stapel">
+          <img class="wand-standbild" src="/neji-bau-vorschau/assets/bilder/standbild-6ecec699.webp" width="864" height="1152" loading="lazy" decoding="async" alt="Aufgeschnittene Trockenbauwand: Metallständerwerk, Mineralwolle, zwei Lagen Gipsplatten, verspachtelte Fugen und fertige Fläche">
+          <div class="wand-ebenen" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="wand-inhalt">
+        <h2 id="wand-heading" class="wand-titel">Was in Ihrer Wand steckt</h2>
+        <div class="wand-fortschritt" role="group" aria-label="Schichten der Wand">
+          <ol class="wand-segmente">
+            
+            <li><button type="button" class="wand-segment" data-wand-btn="0"><span class="visually-hidden">Ständerwerk</span></button></li>
+            
+            <li><button type="button" class="wand-segment" data-wand-btn="1"><span class="visually-hidden">Dämmung</span></button></li>
+            
+            <li><button type="button" class="wand-segment" data-wand-btn="2"><span class="visually-hidden">Platten</span></button></li>
+            
+            <li><button type="button" class="wand-segment" data-wand-btn="3"><span class="visually-hidden">Spachtelung</span></button></li>
+            
+            <li><button type="button" class="wand-segment" data-wand-btn="4"><span class="visually-hidden">Fertige Fläche</span></button></li>
+            
+          </ol>
+        </div>
+        <ol class="wand-schritte">
+          
+          <li class="wand-schritt wand-is-aktiv">
+            <h3 class="wand-schritt-name">Ständerwerk</h3>
+            <p class="wand-schritt-text">Metallprofile geben der Wand Halt. Für Hängeschrank oder Fernseher kommt jetzt die Verstärkung hinein.</p>
+          </li>
+          
+          <li class="wand-schritt">
+            <h3 class="wand-schritt-name">Dämmung</h3>
+            <p class="wand-schritt-text">Mineralwolle zwischen den Profilen bremst den Schall. Sie muss lückenlos sitzen.</p>
+          </li>
+          
+          <li class="wand-schritt">
+            <h3 class="wand-schritt-name">Platten</h3>
+            <p class="wand-schritt-text">Eine oder zwei Lagen Gipskarton. Bei zwei Lagen liegen die Fugen versetzt.</p>
+          </li>
+          
+          <li class="wand-schritt">
+            <h3 class="wand-schritt-name">Spachtelung</h3>
+            <p class="wand-schritt-text">Bei Q1 und Q2 geht es um Fugen und Schrauben. Q3 zieht die ganze Fläche scharf ab, Q4 überspachtelt sie vollständig.</p>
+          </li>
+          
+          <li class="wand-schritt">
+            <h3 class="wand-schritt-name">Fertige Fläche</h3>
+            <p class="wand-schritt-text">Je nach vereinbarter Spachtelstufe bereit für Tapete oder Anstrich.</p>
+          </li>
+          
+        </ol>
+      </div>
     </div>
-    <div class="wand-lagen">
-      
-      <button type="button" class="wand-btn wand-layer-staenderwerk" aria-pressed="true" data-wand-btn="0">
-        <span>Ständerwerk</span>
-      </button>
-      
-      <button type="button" class="wand-btn wand-layer-daemmung" aria-pressed="false" data-wand-btn="1">
-        <span>Dämmung</span>
-      </button>
-      
-      <button type="button" class="wand-btn wand-layer-platten" aria-pressed="false" data-wand-btn="2">
-        <span>Platten</span>
-      </button>
-      
-      <button type="button" class="wand-btn wand-layer-spachtelung" aria-pressed="false" data-wand-btn="3">
-        <span>Spachtelung</span>
-      </button>
-      
-      <button type="button" class="wand-btn wand-layer-fertig" aria-pressed="false" data-wand-btn="4">
-        <span>Fertige Fläche</span>
-      </button>
-      
-    </div>
-    <ul class="wand-texte" aria-live="polite">
-      
-      <li class="wand-text-item is-active" data-wand-item="0">
-        <h3>Ständerwerk</h3>
-        <p>Metallprofile geben der Wand Halt. Für Hängeschrank oder Fernseher kommt jetzt die Verstärkung hinein.</p>
-      </li>
-      
-      <li class="wand-text-item" data-wand-item="1">
-        <h3>Dämmung</h3>
-        <p>Mineralwolle zwischen den Profilen bremst den Schall. Sie muss lückenlos sitzen.</p>
-      </li>
-      
-      <li class="wand-text-item" data-wand-item="2">
-        <h3>Platten</h3>
-        <p>Eine oder zwei Lagen Gipskarton. Bei zwei Lagen liegen die Fugen versetzt.</p>
-      </li>
-      
-      <li class="wand-text-item" data-wand-item="3">
-        <h3>Spachtelung</h3>
-        <p>Bei Q1 und Q2 geht es um Fugen und Schrauben. Q3 zieht die ganze Fläche scharf ab, Q4 überspachtelt sie vollständig.</p>
-      </li>
-      
-      <li class="wand-text-item" data-wand-item="4">
-        <h3>Fertige Fläche</h3>
-        <p>Je nach vereinbarter Spachtelstufe bereit für Tapete oder Anstrich.</p>
-      </li>
-      
-    </ul>
-    <p class="wand-hinweis">Die ersten drei Schichten sind gezeichnet.</p>
   </div>
 </section>
+<script type="module" src="/neji-bau-vorschau/assets/wand.js" onerror="document.documentElement.classList.remove('wand-js')"></script>
 
 <!-- 6. ABLAUF -->
 <section class="section" id="ablauf" aria-labelledby="flow-heading">

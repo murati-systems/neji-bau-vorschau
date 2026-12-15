@@ -145,7 +145,7 @@ h1, h2 { font-weight: 800; }
   border-radius: var(--radius);
 }
 
-:is(.site-header, .wand, .band, .site-footer, .mobile-bar, .on-dark, .page-hero) :focus-visible {
+:is(.site-header, .band, .site-footer, .mobile-bar, .on-dark, .page-hero) :focus-visible {
   outline-color: var(--focus);
 }
 
@@ -168,9 +168,6 @@ h1, h2 { font-weight: 800; }
   line-height: 1.45;
   margin-top: 0.75rem;
   color: var(--ink-soft);
-}
-.wand .platzhalter {
-  color: color-mix(in srgb, var(--deep-ink) 90%, transparent);
 }
 
 /* ---------- buttons & links ---------- */
@@ -457,123 +454,6 @@ h1, h2 { font-weight: 800; }
 .held-schnitt, :root[data-bild="3"] .held-fertig { display: none; }
 :root[data-bild="3"] .held-schnitt { display: block; }
 .held-schnitt img { object-position: 50% 18%; }
-
-/* ============================================================
-   Startseite: 2. Was in Ihrer Wand steckt (Skizze A)
-   ============================================================ */
-.wand {
-  background: var(--card);
-  color: var(--ink);
-  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
-}
-.wand-head {
-  display: grid;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-.wand-head-copy {
-  display: grid;
-  gap: 0.85rem;
-}
-.wand-head h2 {
-  font-size: clamp(2.1rem, 4.8vw, 3.75rem);
-}
-.wand-head p {
-  max-width: 56ch;
-  color: color-mix(in srgb, var(--deep-ink) 88%, transparent);
-}
-
-.wand-lagen {
-  display: flex;
-  height: clamp(290px, 40vw, 480px);
-  gap: 0;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--deep-ink) 16%, transparent);
-}
-.wand-btn {
-  flex: 1;
-  border: 0;
-  padding: 0;
-  position: relative;
-  cursor: pointer;
-  color: var(--deep-ink);
-  background-color: var(--deep);
-  background-size: cover;
-  background-position: center;
-  border-right: 1px solid var(--card);
-  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
-}
-.wand-btn:last-child { border-right: 0; }
-.wand-btn[aria-pressed="true"] { flex: 3.2; }
-.wand-btn[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 10px;
-  background: var(--focus);
-}
-.wand-btn:focus-visible { outline-offset: -6px; box-shadow: inset 0 0 0 10px var(--deep); }
-.wand-btn span {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%) rotate(180deg);
-  writing-mode: vertical-rl;
-  background: color-mix(in srgb, var(--deep) 90%, transparent);
-  color: var(--deep-ink);
-  padding: 0.75rem 0.25rem;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  border-radius: var(--radius);
-  white-space: nowrap;
-}
-
-.wand-layer-daemmung {
-  background: repeating-linear-gradient(100deg, var(--wolle) 0 5px, var(--wolle-hell) 5px 11px, var(--wolle-tief) 11px 14px);
-}
-.wand-layer-platten {
-  background: linear-gradient(90deg, var(--karton) 0 49.5%, var(--fuge) 49.5% 50.5%, var(--karton) 50.5%);
-}
-.wand-layer-spachtelung {
-  background-image: url("projects/project-34.webp");
-  background-position: 60% 60%;
-}
-
-.wand-hinweis {
-  margin-top: 1.15rem;
-  font-size: 1rem;
-  color: color-mix(in srgb, var(--deep-ink) 82%, transparent);
-}
-
-.wand-texte {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 1.1rem;
-}
-.js-wand .wand-texte { gap: 0; }
-.js-wand .wand-text-item {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.js-wand .wand-text-item.is-active {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-}
-.wand-text-item h3 {
-  font-size: 1.55rem;
-  margin-bottom: 0.35rem;
-}
-.wand-text-item p {
-  max-width: 60ch;
-  color: color-mix(in srgb, var(--deep-ink) 90%, transparent);
-}
 
 /* ============================================================
    Services grid (Startseite & Unterseiten)
@@ -1388,10 +1268,6 @@ h1, h2 { font-weight: 800; }
    Responsive
    ============================================================ */
 @media (min-width: 860px) {
-  .wand-head {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: end;
-  }
   .ablauf-liste li {
     grid-template-columns: 1fr 1.4fr;
     align-items: baseline;
@@ -1448,7 +1324,6 @@ h1, h2 { font-weight: 800; }
 
 @media (max-width: 400px) {
   .btn { padding-inline: 0.9rem; }
-  .wand-btn[aria-pressed="true"] { flex: 1.9; }
 }
 
 @media (max-width: 620px) {
@@ -1487,7 +1362,6 @@ h1, h2 { font-weight: 800; }
   .nav-link,
   .header-phone,
   .nav-toggle span,
-  .wand-btn,
   .svc-card,
   .svc-card .svc-icon,
   .svc-card h2,
@@ -1518,7 +1392,7 @@ h1, h2 { font-weight: 800; }
 @media (max-height: 480px) { .mobile-bar, .site-header { position: static; } }
 
 /* Helle Flächen: nur das Titelfoto und der Fuß bleiben dunkel */
-:is(.site-header, .page-hero, .wand, .band, .mobile-bar) {
+:is(.site-header, .page-hero, .band, .mobile-bar) {
   --deep: var(--paper);
   --deep-ink: var(--ink);
   --focus: var(--accent);
@@ -1599,12 +1473,6 @@ h1, h2 { font-weight: 800; }
 .gross-leiste span { min-width: 4.75rem; text-align: center; }
 
 /* Wandaufbau: die ersten drei Schichten sind gezeichnet */
-.wand { --deep: var(--card); border-block: 1px solid var(--line); }
-.wand + .section { border-top: 0; }
-.wand-btn { transition: flex-grow 0.45s var(--ease); }
-.wand-layer-staenderwerk { background: repeating-linear-gradient(90deg, var(--profil-kante) 0 3px, var(--profil) 3px 9px, var(--profil-schatten) 9px 13px, var(--hohlraum) 13px 40px); }
-.wand-layer-fertig { background-image: url("projects/klein/project-13.webp"); }
-.wand-layer-spachtelung { background-image: url("projects/klein/project-34.webp"); }
 
 /* Ablauf als Linie */
 .ablauf-schritte { grid-template-columns: 1fr; overflow: visible; }
@@ -1668,7 +1536,7 @@ h1, h2 { font-weight: 800; }
 }
 @keyframes auftauchen { from { opacity: 0.15; scale: 0.96; } }
 @media (prefers-reduced-motion: reduce) {
-  .wand-btn, .leistung-kacheln a, .klick-wahl button { transition: none; transform: none; }
+  .leistung-kacheln a, .klick-wahl button { transition: none; transform: none; }
 }
 .gross-bahn figure:not(:has(img)) { grid-template-rows: 1fr; align-items: end; }
 .arbeiten-wege .btn { padding-inline: 0.75rem; white-space: nowrap; }
@@ -1678,7 +1546,7 @@ h1, h2 { font-weight: 800; }
 h1, h2, h3, .big-phone, .inh-tel { overflow-wrap: break-word; hyphens: auto; }
 .held h1 { font-size: calc(var(--display-faktor) * clamp(min(2.9rem, 11.4vw), 6.4vw, 5.6rem)); }
 .page-hero h1 { font-size: calc(var(--display-faktor) * clamp(min(2.3rem, 10vw), 5vw, 4rem)); }
-.h-section, .wand-head h2 { font-size: calc(var(--display-faktor) * clamp(min(2rem, 9vw), 4.2vw, 3.3rem)); }
+.h-section { font-size: calc(var(--display-faktor) * clamp(min(2rem, 9vw), 4.2vw, 3.3rem)); }
 .big-phone, .inh-tel { font-size: clamp(min(2rem, 9vw), 4vw, 3rem); display: inline-flex; align-items: center; min-height: 2.75rem; }
 .mobile-bar-btn { font-size: min(0.9rem, 3.9vw); padding-inline: 0.25rem; overflow: hidden; }
 .mobile-bar-btn .icon { width: 1.4rem; height: 1.4rem; }
@@ -1757,3 +1625,5 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
   .held-inner { align-self: center; width: 100%; max-width: none; padding-left: max(var(--gutter), calc((100vw - var(--shell-max)) / 2 + var(--gutter))); padding-right: 2.5rem; }
   .held h1 { font-size: calc(var(--display-faktor) * clamp(3rem, 4.9vw, 5rem)); }
 }
+/* Ohne Skript steht das Menü offen im Kopf und darf nicht mitlaufen */
+@media (scripting: none) { .site-header { position: static; } }
