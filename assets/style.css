@@ -3,26 +3,34 @@
    ============================================================ */
 
 :root {
-  --paper: #E9E7DE;
-  --paper-dim: #DAD7CB;
+  --paper: #F3F5F2;
+  --paper-dim: #DCE7DD;
   --ink: #17231C;
   --ink-soft: #2B3830;
   --accent: #1A5030;
   --deep: #12301F;
   --deep-ink: #F1F4EC;
   --steel: #3B4340;
-  --line: #A9A697;
-  --card: #FBFAF5;
+  --line: #9DA9A0;
+  --card: #FFFFFF;
   --whatsapp: #0E743C;
   --wa: var(--whatsapp);
   --wa-hover: #0A5F31;
   --focus: #F2C230;
+  --sonne: var(--focus);
+  --sonne-hell: #FFD964;
+  --wolle: #C9A53F;
+  --wolle-hell: #D8B650;
+  --wolle-tief: #BD9833;
+  --karton: #BBB7AA;
+  --fuge: #8F8B7F;
+  --ziegel: #963A20;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --radius: 4px;
 
-  --font-display: "Montserrat", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-mono: "Barlow", system-ui, -apple-system, sans-serif;
 
   --shell-max: 1240px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -46,8 +54,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 1.125rem;
+  line-height: 1.55;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -56,13 +64,13 @@ body {
 
 img { max-width: 100%; display: block; height: auto; }
 a { color: inherit; text-decoration: none; }
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -121,13 +129,13 @@ h1, h2 { font-weight: 800; }
   border-radius: var(--radius);
 }
 
-:is(.site-header, .held, .wand, .wege, .abschluss, .band, .site-footer, .mobile-bar, .on-dark, .page-hero) :focus-visible {
+:is(.site-header, .held, .wand, .wege, .abschluss, .band, .site-footer, .mobile-bar, .on-dark, .page-hero, .section-ziegel) :focus-visible {
   outline-color: var(--focus);
 }
 
-.vergleich { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.5rem 1rem; background: var(--focus); color: var(--ink); font-size: 0.9rem; font-weight: 600; }
+.vergleich { display: flex; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.5rem 1rem; background: var(--card); color: var(--ink); font-size: 0.95rem; font-weight: 600; }
 .vergleich a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--ink); border-radius: var(--radius); }
-.vergleich a[aria-current] { background: var(--ink); color: var(--focus); }
+.vergleich a[aria-current] { background: var(--ink); color: var(--card); }
 .platzhalter {
   border: 2px dashed color-mix(in srgb, currentColor 55%, transparent);
   border-radius: var(--radius);
@@ -140,6 +148,20 @@ h1, h2 { font-weight: 800; }
 .wand .platzhalter {
   color: color-mix(in srgb, var(--deep-ink) 90%, transparent);
 }
+
+/* Farbflächen: Ziegelrot aus der Altbauwand, Gelb aus der Dämmung */
+.section-ziegel { background: var(--ziegel); color: var(--deep-ink); }
+.section-sonne { background: var(--sonne); }
+.section.section-ziegel, .section.section-sonne,
+.section-ziegel + .section, .section-sonne + .section { border-top: 0; }
+.section-ziegel .ablauf-liste li { border-color: color-mix(in srgb, var(--deep-ink) 38%, transparent); }
+.section-ziegel .ablauf-liste p { color: var(--deep-ink); }
+.section-ziegel .platzhalter { color: var(--deep-ink); }
+.section-ziegel .link-plain { color: var(--sonne-hell); }
+.section-ziegel .link-plain:hover { color: var(--deep-ink); }
+.section-sonne .ablauf-liste li, .section-sonne .ablauf-liste li:last-child { border-color: var(--ink); }
+.section-sonne .ablauf-liste p { color: var(--ink); }
+.section-sonne :focus-visible { outline-color: var(--ink); }
 
 /* ---------- buttons & links ---------- */
 .btn {
@@ -162,6 +184,7 @@ h1, h2 { font-weight: 800; }
     border-color 0.22s var(--ease), transform 0.22s var(--ease);
 }
 .btn:hover { transform: translateY(-2px); }
+:is(.btn, .mobile-bar-btn, .header-phone):active { transform: translateY(1px); }
 .btn .icon { width: 1.2rem; height: 1.2rem; flex: none; }
 
 .btn-primary {
@@ -195,6 +218,9 @@ h1, h2 { font-weight: 800; }
   color: var(--ink);
 }
 .btn-light:hover { background: var(--paper); border-color: var(--paper); }
+
+.btn-sonne { background: var(--sonne); border-color: var(--sonne); color: var(--ink); }
+.btn-sonne:hover { background: var(--sonne-hell); border-color: var(--sonne-hell); }
 
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--deep-ink); }
@@ -254,7 +280,7 @@ h1, h2 { font-weight: 800; }
 }
 .header-logo img {
   width: auto;
-  height: 56px;
+  height: 46px;
 }
 
 .primary-nav ul {
@@ -407,7 +433,7 @@ h1, h2 { font-weight: 800; }
 }
 
 .h-display { font-size: clamp(2.1rem, 5.5vw, 4.25rem); }
-.h-section { font-size: clamp(1.75rem, 4.2vw, 3.25rem); }
+.h-section { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
 
 /* ============================================================
    Startseite: 1. Einstieg (Skizze A)
@@ -448,7 +474,7 @@ h1, h2 { font-weight: 800; }
   padding-block: clamp(7rem, 16vh, 11rem) clamp(2.25rem, 5vh, 3.25rem);
 }
 .held h1 {
-  font-size: clamp(2.25rem, 6.2vw, 5.25rem);
+  font-size: clamp(2.9rem, 7vw, 6rem);
   max-width: 13ch;
 }
 .held-lead {
@@ -481,7 +507,7 @@ h1, h2 { font-weight: 800; }
   gap: 0.85rem;
 }
 .wand-head h2 {
-  font-size: clamp(1.85rem, 4.5vw, 3.5rem);
+  font-size: clamp(2.1rem, 4.8vw, 3.75rem);
 }
 .wand-head p {
   max-width: 56ch;
@@ -540,10 +566,10 @@ h1, h2 { font-weight: 800; }
   background-position: 62% 50%;
 }
 .wand-layer-daemmung {
-  background: repeating-linear-gradient(100deg, #c9a53f 0 5px, #d8b650 5px 11px, #bd9833 11px 14px);
+  background: repeating-linear-gradient(100deg, var(--wolle) 0 5px, var(--wolle-hell) 5px 11px, var(--wolle-tief) 11px 14px);
 }
 .wand-layer-platten {
-  background: linear-gradient(90deg, #b9b5a8 0 49.5%, #8f8b7f 49.5% 50.5%, #bdb9ac 50.5%);
+  background: linear-gradient(90deg, var(--karton) 0 49.5%, var(--fuge) 49.5% 50.5%, var(--karton) 50.5%);
 }
 .wand-layer-spachtelung {
   background-image: url("projects/project-34.webp");
@@ -620,8 +646,8 @@ h1, h2 { font-weight: 800; }
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--radius);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--sonne);
+  color: var(--ink);
 }
 .icon { width: 1.35rem; height: 1.35rem; }
 .svc-card .svc-icon {
@@ -724,7 +750,7 @@ h1, h2 { font-weight: 800; }
 }
 .wege-col p {
   color: color-mix(in srgb, var(--deep-ink) 88%, transparent);
-  max-width: 44ch;
+  max-width: 48ch;
   margin-bottom: auto;
 }
 
@@ -822,14 +848,15 @@ h1, h2 { font-weight: 800; }
   min-height: 48px;
   font: inherit;
   font-size: 1.05rem;
-  border: 2px solid var(--line);
+  border: 2px solid var(--steel);
   border-radius: var(--radius);
   background: var(--card);
   padding: 0.55rem 0.85rem;
   color: var(--ink);
 }
-.anfrage-field input:focus {
-  border-color: var(--accent);
+.anfrage-field input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .anfrage-erg {
@@ -867,7 +894,7 @@ h1, h2 { font-weight: 800; }
   align-items: center;
   min-height: 48px;
   padding: 0.55rem 1.05rem;
-  border: 2px solid var(--line);
+  border: 2px solid var(--steel);
   border-radius: var(--radius);
   background: var(--card);
   font-weight: 600;
@@ -976,7 +1003,7 @@ h1, h2 { font-weight: 800; }
    Dark contact band (Unterseiten)
    ============================================================ */
 .band {
-  background: var(--deep);
+  background: var(--ziegel);
   color: var(--deep-ink);
   position: relative;
   overflow: hidden;
@@ -993,8 +1020,8 @@ h1, h2 { font-weight: 800; }
   max-width: 16ch;
 }
 .band p {
-  color: color-mix(in srgb, var(--deep-ink) 84%, transparent);
-  max-width: 44ch;
+  color: var(--deep-ink);
+  max-width: 48ch;
   margin-top: 1rem;
 }
 .band .band-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -1011,8 +1038,8 @@ h1, h2 { font-weight: 800; }
   overflow: hidden;
 }
 .page-hero h1 {
-  font-size: clamp(2.1rem, 6vw, 4.75rem);
-  max-width: 18ch;
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  max-width: 20ch;
 }
 .page-hero .page-lead,
 .page-hero .detail-intro {
@@ -1023,7 +1050,7 @@ h1, h2 { font-weight: 800; }
 }
 
 .page-hero-media {
-  min-height: clamp(22rem, 44vh, 30rem);
+  min-height: clamp(22rem, 44svh, 30rem);
   display: flex;
   align-items: center;
 }
@@ -1236,7 +1263,7 @@ h1, h2 { font-weight: 800; }
 /* ============================================================
    Prose (legal pages)
    ============================================================ */
-.prose { max-width: 68ch; }
+.prose { max-width: 60ch; }
 .prose h2 {
   font-size: clamp(1.35rem, 2.8vw, 1.9rem);
   margin-top: 2.5rem;
@@ -1293,9 +1320,7 @@ h1, h2 { font-weight: 800; }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.35s var(--ease);
 }
-.proof-card:hover img { transform: scale(1.025); }
 .proof-card figcaption,
 .project-proof figcaption,
 .gallery-card figcaption {
@@ -1344,9 +1369,9 @@ h1, h2 { font-weight: 800; }
   bottom: 0.85rem;
   padding: 0.45rem 0.75rem;
   border-radius: var(--radius);
-  background: var(--deep);
+  background: var(--ziegel);
   color: var(--deep-ink);
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -1373,10 +1398,7 @@ h1, h2 { font-weight: 800; }
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.35s var(--ease);
 }
-.gallery-card a:hover img,
-.gallery-card a:focus-visible img { transform: scale(1.025); }
 
 /* ============================================================
    FAQ (Startseite flach, Unterseite geordnet)
@@ -1454,7 +1476,7 @@ h1, h2 { font-weight: 800; }
 .faq-answer {
   padding: 0 1.25rem 1.15rem;
   color: var(--ink-soft);
-  max-width: 70ch;
+  max-width: 62ch;
 }
 .faq-answer p + p { margin-top: 0.65rem; }
 .faq-teaser { max-width: 880px; }
@@ -1494,8 +1516,6 @@ h1, h2 { font-weight: 800; }
 .owner-role { color: var(--steel); margin-top: 0.65rem; font-size: 1.05rem; }
 .owner-quote {
   margin: 1.35rem 0 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
   font-family: var(--font-display);
   font-size: 1.3rem;
   line-height: 1.35;
@@ -1611,20 +1631,31 @@ h1, h2 { font-weight: 800; }
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1.2fr 1fr 1.2fr;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
   gap: clamp(2rem, 4vw, 3rem);
   padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+.footer-brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--deep-ink) 22%, transparent);
 }
 .footer-logo { display: inline-block; }
 .footer-logo img {
   width: auto;
-  height: 84px;
+  height: 128px;
   max-width: 100%;
+  margin-left: -9px;
 }
 .footer-tag {
-  color: color-mix(in srgb, var(--deep-ink) 74%, transparent);
+  color: color-mix(in srgb, var(--deep-ink) 92%, transparent);
   max-width: 34ch;
-  margin-top: 1rem;
+  font-size: 1.15rem;
 }
 .footer-head {
   font-family: var(--font-body);
@@ -1696,9 +1727,9 @@ h1, h2 { font-weight: 800; }
 }
 .mobile-bar-wa { background: var(--wa); color: var(--deep-ink); }
 .mobile-bar-anfrage {
-  background: var(--card);
+  background: var(--sonne);
   color: var(--ink);
-  border: 2px solid var(--card);
+  border: 2px solid var(--sonne);
 }
 
 /* ============================================================
@@ -1727,7 +1758,7 @@ h1, h2 { font-weight: 800; }
 
 @media (max-width: 1280px) {
   .header-inner { gap: 0.9rem; }
-  .header-logo img { height: 48px; }
+  .header-logo img { height: 44px; }
   .primary-nav ul { gap: 1rem; }
   .nav-link { font-size: 0.9rem; }
   .header-phone { width: 44px; padding: 0; }
@@ -1735,7 +1766,7 @@ h1, h2 { font-weight: 800; }
 }
 
 @media (max-width: 1080px) {
-  .header-logo img { height: 44px; }
+  .header-logo img { height: 38px; }
   .primary-nav ul { gap: 0.8rem; }
   .nav-link { font-size: 0.875rem; }
   .header-cta { padding: 0.5rem 0.8rem; font-size: 0.88rem; }
@@ -1745,7 +1776,8 @@ h1, h2 { font-weight: 800; }
   .primary-nav,
   .header-actions { display: none; }
   .nav-toggle { display: flex; }
-  .header-logo img { height: 48px; }
+  .header-logo { flex: 0 1 auto; min-width: 0; }
+  .header-logo img { height: auto; width: min(290px, 100%); }
   .site-footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   .mobile-bar {
     display: grid;
@@ -1790,7 +1822,7 @@ h1, h2 { font-weight: 800; }
 }
 
 @media (max-width: 620px) {
-  :root { --header-h: 68px; }
+  :root { --header-h: 76px; }
   .svc-grid,
   .svc-grid-home,
   .proof-grid,
@@ -1861,3 +1893,4 @@ h1, h2 { font-weight: 800; }
     transition: none;
   }
 }
+.project-stage.is-nachher { background: var(--accent); }
