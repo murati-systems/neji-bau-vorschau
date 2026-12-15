@@ -106,6 +106,13 @@
       return val.toLocaleString("de-DE", { maximumFractionDigits: 2 });
     };
 
+    var zeigeNachricht = function (msg, betreff, mailZusatz) {
+      textOut.textContent = msg;
+      waLink.href = waBase + "?text=" + encodeURIComponent(msg);
+      mailLink.href = mailBase + "?subject=" + encodeURIComponent(betreff) +
+        "&body=" + encodeURIComponent((msg + mailZusatz).replace(/\n/g, "\r\n"));
+    };
+
     var updateAnfrage = function () {
       var checked = anfrageBox.querySelector('input[name="anfrage-was"]:checked');
       var was = checked ? checked.value : "Trennwand";
@@ -113,7 +120,22 @@
       var h = parseMeasure(hoeheInput ? hoeheInput.value : "");
       var ort = ortInput ? ortInput.value.trim() : "";
 
+      var art = anfrageBox.querySelector('input[name="anfrage-art"]:checked').value;
+      anfrageBox.querySelectorAll("[data-nur]").forEach(function (teil) {
+        teil.hidden = teil.getAttribute("data-nur") !== art;
+      });
+
       var lines = ["Hallo Neji Bau, ich habe eine Anfrage: " + was + "."];
+      if (art === "Rückruf") {
+        var gewaehlt = function (name) { return anfrageBox.querySelector('input[name="' + name + '"]:checked').value; };
+        var tel = document.getElementById("rueckrufTelefon").value.trim();
+        zeigeNachricht([
+          "Hallo Neji Bau, bitte rufen Sie mich zurück. Es geht um: " + was + ".",
+          "Ich bin " + gewaehlt("rueckruf-tag") + " " + gewaehlt("rueckruf-zeit") + " erreichbar.",
+          "Meine Nummer: " + tel
+        ].slice(0, tel ? 3 : 2).join("\n"), "Rückrufwunsch über die Website", tel ? "" : "\nMeine Nummer: ");
+        return;
+      }
       if (b && h) {
         lines.push("Maße: ca. " + formatDe(b) + " × " + formatDe(h) + " m (rund " + formatDe(b * h) + " m²).");
       } else if (b) {
@@ -131,54 +153,103 @@
       }
       lines.push("Fotos schicke ich gleich mit.");
 
-      var msg = lines.join("\n");
-      if (textOut) textOut.textContent = msg;
-      if (waLink) waLink.href = waBase + "?text=" + encodeURIComponent(msg);
-      if (mailLink) {
-        var subject = encodeURIComponent("Anfrage über die Website: " + was);
-        var body = encodeURIComponent(msg.replace(/\n/g, "\r\n"));
-        mailLink.href = mailBase + "?subject=" + subject + "&body=" + body;
-      }
+      zeigeNachricht(lines.join("\n"), "Anfrage über die Website: " + was, "");
     };
 
     anfrageBox.addEventListener("input", updateAnfrage);
     anfrageBox.addEventListener("change", updateAnfrage);
-    updateAnfrage();
-  }
 
-  /* -------- Rückruf-Baukasten -------- */
-  var rueckrufBox = document.querySelector("[data-rueckruf]");
-  if (rueckrufBox) {
-    var telInput = document.getElementById("rueckrufTelefon");
-    var rueckrufText = document.getElementById("rueckrufText");
-    var rueckrufWa = document.getElementById("rueckrufWa");
-    var rueckrufMail = document.getElementById("rueckrufMail");
-    var rWaBase = rueckrufBox.getAttribute("data-wa-base") || "https://wa.me/4917623939474";
-    var rMailBase = rueckrufBox.getAttribute("data-mail-base") || "mailto:info@neji-bau.de";
-
-    var updateRueckruf = function () {
-      var checkedTag = rueckrufBox.querySelector('input[name="rueckruf-tag"]:checked');
-      var checkedZeit = rueckrufBox.querySelector('input[name="rueckruf-zeit"]:checked');
-      var tag = checkedTag ? checkedTag.value : "morgen";
-      var zeit = checkedZeit ? checkedZeit.value : "nachmittags";
-      var tel = telInput ? telInput.value.trim() : "";
-
-      var msg = "Hallo, bitte rufen Sie mich zurück. Ich bin " + tag + " " + zeit + " erreichbar.";
-      if (tel) {
-        msg += "\nMeine Nummer: " + tel;
-      }
-
-      if (rueckrufText) rueckrufText.textContent = msg;
-      if (rueckrufWa) rueckrufWa.href = rWaBase + "?text=" + encodeURIComponent(msg);
-      if (rueckrufMail) {
-        var subject = encodeURIComponent("Rückrufwunsch über die Website");
-        var body = encodeURIComponent((tel ? msg : msg + "\nMeine Nummer: ").replace(/\n/g, "\r\n"));
-        rueckrufMail.href = rMailBase + "?subject=" + subject + "&body=" + body;
-      }
+    // Links auf #rueckruf wählen den Rückruf gleich aus.
+    var pruefeSprung = function () {
+      if (location.hash === "#rueckruf") anfrageBox.querySelector('input[value="Rückruf"]').checked = true;
+      updateAnfrage();
     };
-
-    rueckrufBox.addEventListener("input", updateRueckruf);
-    rueckrufBox.addEventListener("change", updateRueckruf);
-    updateRueckruf();
+    window.addEventListener("hashchange", pruefeSprung);
+    pruefeSprung();
   }
+
+  /* -------- Fotos groß, zum Wischen -------- */
+  var grossLinks = Array.from(document.querySelectorAll("a[data-gross]"));
+  if (grossLinks.length && window.HTMLDialogElement) {
+    var dialog = document.createElement("dialog");
+    dialog.className = "gross";
+    dialog.setAttribute("aria-label", "Fotos groß ansehen");
+    dialog.innerHTML = '<div class="gross-bahn" tabindex="0" role="group" aria-label="Fotos, seitlich wischen"></div>' +
+      '<div class="gross-leiste"><button type="button" data-schritt="-1">Zurück</button><span aria-live="polite"></span>' +
+      '<button type="button" data-schritt="1">Weiter</button><button type="button" data-zu>Schließen</button></div>';
+    var bahn = dialog.firstChild;
+    var stand = dialog.querySelector("span");
+    grossLinks.forEach(function (link) {
+      var klein = link.querySelector("img");
+      var figur = document.createElement("figure");
+      var bild = new Image();
+      var text = document.createElement("figcaption");
+      bild.loading = "lazy";
+      bild.width = klein.width;
+      bild.height = klein.height;
+      bild.alt = klein.alt;
+      bild.setAttribute("data-src", link.href);
+      text.textContent = link.parentNode.querySelector("figcaption").textContent;
+      figur.append(bild, text);
+      bahn.append(figur);
+    });
+    document.body.append(dialog);
+
+    var aktuell = 0;
+    var zeige = function (nr) {
+      aktuell = Math.max(0, Math.min(grossLinks.length - 1, nr));
+      [aktuell - 1, aktuell, aktuell + 1].forEach(function (n) {
+        var b = bahn.children[n] && bahn.children[n].firstChild;
+        if (b && !b.src) b.src = b.getAttribute("data-src");
+      });
+      stand.textContent = aktuell + 1 + " von " + grossLinks.length;
+      dialog.querySelector('[data-schritt="-1"]').disabled = aktuell === 0;
+      dialog.querySelector('[data-schritt="1"]').disabled = aktuell === grossLinks.length - 1;
+    };
+    var springe = function (nr, sanft) {
+      zeige(nr);
+      var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      bahn.scrollTo({ left: aktuell * bahn.clientWidth, behavior: sanft && !ruhig ? "smooth" : "instant" });
+    };
+    var warten;
+    bahn.addEventListener("scroll", function () {
+      clearTimeout(warten);
+      warten = setTimeout(function () { zeige(Math.round(bahn.scrollLeft / bahn.clientWidth)); }, 80);
+    }, { passive: true });
+    grossLinks.forEach(function (link, nr) {
+      link.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        dialog.showModal();
+        springe(nr, false);
+        bahn.focus();
+      });
+    });
+    dialog.addEventListener("click", function (e) {
+      var knopf = e.target.closest("button");
+      if (!knopf) return;
+      if (knopf.hasAttribute("data-zu")) dialog.close();
+      else springe(aktuell + Number(knopf.getAttribute("data-schritt")), true);
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      springe(aktuell + (e.key === "ArrowRight" ? 1 : -1), true);
+    });
+    dialog.addEventListener("close", function () { grossLinks[aktuell].focus(); });
+    window.addEventListener("resize", function () { if (dialog.open) springe(aktuell, false); });
+  }
+
+  /* -------- Vorher/Nachher zum Ziehen -------- */
+  document.querySelectorAll("[data-vn]").forEach(function (vn) {
+    var regler = document.createElement("input");
+    regler.type = "range";
+    regler.min = 0;
+    regler.max = 100;
+    regler.value = 50;
+    regler.setAttribute("aria-label", "Anteil des Vorher-Bildes");
+    regler.addEventListener("input", function () { vn.style.setProperty("--teil", regler.value + "%"); });
+    vn.append(regler);
+    vn.classList.add("ist-regler");
+  });
 })();

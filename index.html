@@ -23,7 +23,6 @@
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/barlow-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/barlow-normal-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/barlow-semi-condensed-normal-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/neji-bau-vorschau/assets/projects/project-30.webp" fetchpriority="high">
   <link rel="stylesheet" href="/neji-bau-vorschau/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/neji-bau-vorschau/assets/style.css">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.svg" type="image/svg+xml">
@@ -68,6 +67,14 @@
                class="nav-link"
                >
               Referenzen
+            </a>
+          </li>
+          
+          <li>
+            <a href="/neji-bau-vorschau/galerie/"
+               class="nav-link"
+               >
+              Galerie
             </a>
           </li>
           
@@ -117,6 +124,8 @@
         
         <li><a href="/neji-bau-vorschau/referenzen/" class="mobile-nav-link"><span>Referenzen</span></a></li>
         
+        <li><a href="/neji-bau-vorschau/galerie/" class="mobile-nav-link"><span>Galerie</span></a></li>
+        
         <li><a href="/neji-bau-vorschau/fuer-architekten/" class="mobile-nav-link"><span>Für Architekten</span></a></li>
         
         <li><a href="/neji-bau-vorschau/ueber-uns/" class="mobile-nav-link"><span>Über uns</span></a></li>
@@ -135,26 +144,211 @@
   <main id="main">
     
 
+
 <!-- 1. EINSTIEG -->
 <section class="held" aria-labelledby="hero-title">
-  <img src="/neji-bau-vorschau/assets/projects/project-30.webp" alt="Metallständerwerk vor alter Ziegelwand auf einer Baustelle von Neji Bau" width="1600" height="1200" fetchpriority="high" decoding="async">
+  <picture>
+    <source media="(max-width: 620px)" srcset="/neji-bau-vorschau/assets/projects/klein/project-30-hoch.webp" width="800" height="1200">
+    <img src="/neji-bau-vorschau/assets/projects/project-30.webp" alt="Metallständerwerk vor alter Ziegelwand auf einer Baustelle von Neji Bau" width="1600" height="1200" fetchpriority="high" decoding="async">
+  </picture>
   <div class="shell held-inner">
     <h1 id="hero-title">Gerade Wände sind kein Zufall.</h1>
     <p class="held-lead">Trockenbau, Decken und Spachtelarbeiten in Düsseldorf. Sie sprechen direkt mit dem Inhaber.</p>
     <div class="held-actions">
       <a href="#anfrage" class="btn btn-anfrage">Anfrage zusammenstellen</a>
-      <a href="https://wa.me/4917623939474?text=Hallo%20Neji%20Bau%2C%20ich%20m%C3%B6chte%20ein%20Projekt%20besprechen." class="btn btn-whatsapp held-wa" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.3c0 3.6 3.1 6.7 6.7 6.7l.9-1.7-2-1-1 .9a5 5 0 01-2.8-2.8l.9-1-1-2z"/></svg>Fotos per WhatsApp schicken</a>
+      <a href="#arbeiten" class="btn btn-ghost held-arbeiten">Arbeiten ansehen</a>
     </div>
   </div>
 </section>
 
-<!-- 2. WANDSCHICHTEN -->
+<!-- 2. LEISTUNGEN -->
+<section class="section" id="leistungen" aria-labelledby="svc-heading">
+  <div class="shell">
+    <div class="section-head">
+      <h2 class="h-section" id="svc-heading">Was wir bauen</h2>
+    </div>
+    <ul class="leistung-kacheln">
+      
+      <li><a href="/neji-bau-vorschau/leistungen/trockenbau/"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 12h6"/></svg><span>Trockenbau und Trennwände</span></a></li>
+      
+      <li><a href="/neji-bau-vorschau/leistungen/decken/"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5h20M6 5v4M18 5v4M4 9h16v3H4z"/><path d="M8 16l-1 4M12 16v4M16 16l1 4"/></svg><span>Abgehängte Decken und Akustik</span></a></li>
+      
+      <li><a href="/neji-bau-vorschau/leistungen/spachtel/"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M6 16l9-9 3 3-9 9H6z"/><path d="M15 7l2-4 4 4-4 2"/></svg><span>Spachtelarbeiten Q1 bis Q4</span></a></li>
+      
+      <li><a href="/neji-bau-vorschau/leistungen/boden/"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M3 17h18"/><path d="M3 17l3-4h12l3 4"/><path d="M8 13v4M14 13v4"/></svg><span>Boden verlegen</span></a></li>
+      
+      <li><a href="/neji-bau-vorschau/leistungen/daemmung/"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 8c3 0 3 3 6 3s3-3 6-3 3 3 6 3M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/></svg><span>Dämmung und Schallschutz</span></a></li>
+      
+      <li><a href="/neji-bau-vorschau/leistungen/renovierung/"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Renovierung und Innenausbau</span></a></li>
+      
+    </ul>
+  </div>
+</section>
+
+<!-- 3. ARBEITEN -->
+<section class="section section-dim" id="arbeiten" aria-labelledby="ref-heading">
+  <div class="shell">
+    <div class="section-head">
+      <h2 class="h-section" id="ref-heading">Arbeit, die man sehen darf</h2>
+    </div>
+    <div class="arbeiten-fotos">
+      
+      
+<figure class="foto">
+  <a href="/neji-bau-vorschau/assets/projects/project-28.webp" data-gross aria-label="Metallständerwerk, groß ansehen">
+    <img src="/neji-bau-vorschau/assets/projects/klein/project-28.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-28.webp 480w, /neji-bau-vorschau/assets/projects/project-28.webp 640w" sizes="(max-width: 620px) 92vw, 33vw" alt="Metallständerwerk im Bestand, echtes Projektfoto von Neji Bau" width="640" height="1600" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Metallständerwerk</figcaption>
+</figure>
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<figure class="foto">
+  <a href="/neji-bau-vorschau/assets/projects/project-03.webp" data-gross aria-label="Deckenunterkonstruktion, groß ansehen">
+    <img src="/neji-bau-vorschau/assets/projects/klein/project-03.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-03.webp 480w, /neji-bau-vorschau/assets/projects/project-03.webp 1012w" sizes="(max-width: 620px) 92vw, 33vw" alt="Deckenraster mit integrierter Beleuchtung, echtes Projektfoto von Neji Bau" width="1012" height="1800" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Deckenunterkonstruktion</figcaption>
+</figure>
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+<figure class="foto">
+  <a href="/neji-bau-vorschau/assets/projects/project-15.webp" data-gross aria-label="Vorbereitete Wandflächen, groß ansehen">
+    <img src="/neji-bau-vorschau/assets/projects/klein/project-15.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-15.webp 640w, /neji-bau-vorschau/assets/projects/project-15.webp 1800w" sizes="(max-width: 620px) 92vw, 33vw" alt="Sauber vorbereitete Wandflächen, echtes Projektfoto von Neji Bau" width="1800" height="1013" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Vorbereitete Wandflächen</figcaption>
+</figure>
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    <p class="arbeiten-wege">
+      <a href="/neji-bau-vorschau/referenzen/" class="btn btn-ghost">Vorher und nachher</a>
+      <a href="/neji-bau-vorschau/galerie/" class="btn btn-ghost">Zur Galerie</a>
+    </p>
+  </div>
+</section>
+
+<!-- 4. WANDSCHICHTEN -->
 <section class="wand" aria-labelledby="wand-heading">
   <div class="shell">
     <div class="wand-head">
       
       <h2 id="wand-heading">Was in Ihrer Wand steckt</h2>
-      <p>Tippen Sie auf eine Schicht. Das meiste davon sieht später niemand mehr.</p>
+      <p>Tippen Sie auf eine Schicht.</p>
       
     </div>
     <div class="wand-lagen">
@@ -208,253 +402,166 @@
       </li>
       
     </ul>
-    <p class="wand-hinweis">Dämmung und Platten sind gezeichnet, die anderen Bilder stammen von eigenen Baustellen.</p>
+    <p class="wand-hinweis">Die ersten drei Schichten sind gezeichnet.</p>
   </div>
 </section>
 
-<!-- 3. LEISTUNGEN -->
-<section class="section" id="leistungen" aria-labelledby="svc-heading">
+<!-- 5. ABLAUF -->
+<section class="section section-dim" id="ablauf" aria-labelledby="flow-heading">
   <div class="shell">
     <div class="section-head">
-      <h2 class="h-section" id="svc-heading">Wände, Decken, glatte Flächen</h2>
-    </div>
-    <div class="svc-grid svc-grid-home">
-  
-  <a class="svc-card" href="/neji-bau-vorschau/leistungen/trockenbau/" aria-labelledby="home-service-1">
-    <img class="svc-card-img" src="/neji-bau-vorschau/assets/projects/project-30.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-30.webp 640w, /neji-bau-vorschau/assets/projects/project-30.webp 1600w" sizes="(max-width: 620px) 112px, (max-width: 900px) 46vw, 560px" alt="Neue Raumaufteilung mit Metallprofilen auf einer Baustelle von Neji Bau" width="1600" height="1200" loading="lazy" decoding="async">
-    <div class="svc-card-body">
-      <h3 id="home-service-1">Trockenbau und Trennwände</h3>
-      <p>Ständerwerk, Beplankung und Trennwände passend zur geplanten Raumaufteilung.</p>
-    </div>
-  </a>
-  
-  <a class="svc-card" href="/neji-bau-vorschau/leistungen/decken/" aria-labelledby="home-service-2">
-    <img class="svc-card-img" src="/neji-bau-vorschau/assets/projects/project-03.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-03.webp 480w, /neji-bau-vorschau/assets/projects/project-03.webp 1012w" sizes="(max-width: 620px) 112px, (max-width: 900px) 46vw, 560px" alt="Deckenraster mit integrierter Beleuchtung auf einer Baustelle von Neji Bau" width="1012" height="1800" loading="lazy" decoding="async">
-    <div class="svc-card-body">
-      <h3 id="home-service-2">Abgehängte Decken und Akustik</h3>
-      <p>Abgehängte Decken und Akustiklösungen für den geplanten Raumaufbau.</p>
-    </div>
-  </a>
-  
-  <a class="svc-card" href="/neji-bau-vorschau/leistungen/spachtel/" aria-labelledby="home-service-3">
-    <img class="svc-card-img" src="/neji-bau-vorschau/assets/projects/project-34.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-34.webp 640w, /neji-bau-vorschau/assets/projects/project-34.webp 1600w" sizes="(max-width: 620px) 112px, (max-width: 900px) 46vw, 560px" alt="Verspachtelte Wandflächen auf einer Baustelle von Neji Bau" width="1600" height="1200" loading="lazy" decoding="async">
-    <div class="svc-card-body">
-      <h3 id="home-service-3">Spachtelarbeiten Q1 bis Q4</h3>
-      <p>Fugen- und Flächenspachtelung in der für die Oberfläche vereinbarten Qualitätsstufe.</p>
-    </div>
-  </a>
-  
-  <a class="svc-card" href="/neji-bau-vorschau/leistungen/boden/" aria-labelledby="home-service-4">
-    <img class="svc-card-img" src="/neji-bau-vorschau/assets/projects/project-04.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-04.webp 480w, /neji-bau-vorschau/assets/projects/project-04.webp 1012w" sizes="(max-width: 620px) 112px, (max-width: 900px) 46vw, 560px" alt="Vorbereitete Bodenfläche während eines Innenausbaus von Neji Bau" width="1012" height="1800" loading="lazy" decoding="async">
-    <div class="svc-card-body">
-      <h3 id="home-service-4">Boden verlegen</h3>
-      <p>Laminat, Vinyl und Klick-Vinyl mit abgestimmten Anschlüssen und Sockelleisten.</p>
-    </div>
-  </a>
-  
-  <a class="svc-card" href="/neji-bau-vorschau/leistungen/daemmung/" aria-labelledby="home-service-5">
-    <img class="svc-card-img" src="/neji-bau-vorschau/assets/projects/project-28.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-28.webp 480w, /neji-bau-vorschau/assets/projects/project-28.webp 640w" sizes="(max-width: 620px) 112px, (max-width: 900px) 46vw, 560px" alt="Metallständerwerk vor dem Schließen der Konstruktion auf einer Baustelle von Neji Bau" width="640" height="1600" loading="lazy" decoding="async">
-    <div class="svc-card-body">
-      <h3 id="home-service-5">Dämmung und Schallschutz</h3>
-      <p>Dämmaufbauten für Wärme- und Schallschutz passend zur Konstruktion.</p>
-    </div>
-  </a>
-  
-  <a class="svc-card" href="/neji-bau-vorschau/leistungen/renovierung/" aria-labelledby="home-service-6">
-    <img class="svc-card-img" src="/neji-bau-vorschau/assets/projects/project-14.webp" srcset="/neji-bau-vorschau/assets/projects/klein/project-14.webp 480w, /neji-bau-vorschau/assets/projects/project-14.webp 1012w" sizes="(max-width: 620px) 112px, (max-width: 900px) 46vw, 560px" alt="Heller Raum nach Oberflächenarbeiten auf einer Baustelle von Neji Bau" width="1012" height="1800" loading="lazy" decoding="async">
-    <div class="svc-card-body">
-      <h3 id="home-service-6">Renovierung und Innenausbau</h3>
-      <p>Bestehende Räume zurückbauen, neu ordnen und im vereinbarten Umfang ausbauen.</p>
-    </div>
-  </a>
-  
-</div>
-
-  </div>
-</section>
-
-<!-- 4. SORGEN NEHMEN -->
-<section class="section" id="sorgen" aria-labelledby="sorgen-heading">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section" id="sorgen-heading">Was Sie vorher wissen wollen</h2>
-    </div>
-    <ul class="ablauf-liste">
-      
-      <li>
-        <h3>Was kostet das am Ende?</h3>
-        <div>
-          <p>Der Preis hängt an Fläche, Aufbau, Dämmung und Spachtelstufe. Fotos und ungefähre Maße reichen für die erste Einschätzung, im Angebot steht dann der vereinbarte Umfang.</p>
-          
-        </div>
-      </li>
-      
-      <li>
-        <h3>Wann geht es los und wie lange dauert es?</h3>
-        <div>
-          <p>Den Zeitplan stimmen wir vor Beginn mit Ihnen ab. Zwischen den Spachtelgängen muss die Masse trocknen, das planen wir ein.</p>
-          
-        </div>
-      </li>
-      
-      <li>
-        <h3>Wie viel Staub gibt es?</h3>
-        <div>
-          <p>Beim Zuschneiden und Schleifen staubt es. Wie Böden, Möbel und Türen geschützt werden, besprechen wir vorher.</p>
-          
-        </div>
-      </li>
-      
-      <li>
-        <h3>Woran erkenne ich saubere Arbeit?</h3>
-        <div>
-          <p>An der fertigen Fläche: Sie muss zu der Spachtelstufe passen, die vorher vereinbart wurde. Wo Licht flach über die Wand fällt, ist Q4 die richtige Wahl.</p>
-          
-        </div>
-      </li>
-      
-      <li>
-        <h3>Und wenn niemand ans Telefon geht?</h3>
-        <div>
-          <p>Auf der Baustelle ist es laut. Schreiben Sie, wann Sie erreichbar sind, dann passt der Rückruf.</p>
-          
-          <p class="sorgen-link"><a href="#rueckruf" class="link-plain">Rückruf wünschen</a></p>
-          
-        </div>
-      </li>
-      
-    </ul>
-    <p class="section-link-row">
-      <a href="/neji-bau-vorschau/faq/" class="link-plain">Alle Fragen und Antworten</a>
-    </p>
-  </div>
-</section>
-
-<!-- 5. VORHER UND NACHHER -->
-<section class="section" aria-labelledby="vn-heading">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section" id="vn-heading">Derselbe Aufzug, vorher und nachher</h2>
-      <p class="head-lead">Offene Anschlüsse, danach angearbeitet und verspachtelt.</p>
-    </div>
-    <div class="before-after-grid">
-      <figure class="project-proof">
-        <div class="project-proof-media">
-          <img src="/neji-bau-vorschau/assets/projects/project-18.webp" alt="Aufzugöffnung vor den Anschlussarbeiten" width="1200" height="1600" loading="lazy" decoding="async">
-          <span class="project-stage">Vorher</span>
-        </div>
-      </figure>
-      <figure class="project-proof">
-        <div class="project-proof-media">
-          <img src="/neji-bau-vorschau/assets/projects/project-17.webp" alt="Aufzugöffnung nach den Anschluss- und Spachtelarbeiten" width="1200" height="1600" loading="lazy" decoding="async">
-          <span class="project-stage is-nachher">Nachher</span>
-        </div>
-      </figure>
-    </div>
-    <p class="section-link-row">
-      <a href="/neji-bau-vorschau/referenzen/" class="link-plain">Referenzen ansehen</a>
-      <a href="/neji-bau-vorschau/galerie/" class="link-plain">Alle 30 Projektbilder</a>
-    </p>
-  </div>
-</section>
-
-<!-- 6. ABLAUF -->
-<section class="section" id="ablauf" aria-labelledby="flow-heading">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section" id="flow-heading">Vom Foto zur fertigen Wand</h2>
+      <h2 class="h-section" id="flow-heading">So läuft es ab</h2>
     </div>
     <ol class="ablauf-schritte">
       <li>
-        <h3>Sie schicken Fotos und Maße</h3>
-        <p>Ungefähr reicht: Breite, Höhe, was geplant ist.</p>
+        <h3>Fotos und Maße schicken</h3>
+        <p>Ungefähr reicht.</p>
       </li>
       <li>
         <h3>Aufmaß und Angebot</h3>
-        <p>Im Angebot steht der vereinbarte Umfang. Bei Bedarf wird vorher vor Ort gemessen.</p>
+        <p>Darin steht der vereinbarte Umfang.</p>
       </li>
       
       <li>
         <h3>Ausführung</h3>
-        <p>Gearbeitet wird nach dem abgestimmten Aufbau und Zeitplan.</p>
+        <p>Nach abgestimmtem Aufbau und Zeitplan.</p>
       </li>
       
       <li>
         <h3>Gemeinsamer Abschluss</h3>
-        <p>Wir gehen die Fläche zusammen ab und klären, was noch offen ist.</p>
+        <p>Wir klären, was noch offen ist.</p>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- 6. ZWEI WEGE -->
-<section class="wege" aria-label="Für Privatkunden und Architekten">
-  <div class="shell wege-grid">
-    <div class="wege-col">
-      <h2>Sie bauen Ihre Wohnung um</h2>
-      <p>Ein zweites Kinderzimmer, eine neue Decke, gerade Wände im Altbau.</p>
-      <a href="#anfrage" class="btn btn-anfrage">Anfrage zusammenstellen</a>
+<!-- 6. FRAGEN -->
+<section class="section" id="sorgen" aria-labelledby="sorgen-heading">
+  <div class="shell">
+    <div class="section-head">
+      <h2 class="h-section" id="sorgen-heading">Häufige Fragen</h2>
     </div>
-    <div class="wege-col">
-      <h2>Sie suchen einen Trockenbauer fürs Projekt</h2>
-      <p>Für Architekten, Bauleiter und Bauunternehmen: Ständerwerk, Rasterdecken und Spachteln nach Plan.</p>
-      <a href="/neji-bau-vorschau/fuer-architekten/" class="btn btn-ghost">Zur Seite für Architekten</a>
+    <div class="faq-groups faq-flat">
+      
+      <details class="faq-item" name="fragen">
+        <summary><span class="faq-question">Was kostet das am Ende?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Der Preis hängt an Fläche, Aufbau, Dämmung und Spachtelstufe. Fotos und ungefähre Maße reichen für die erste Einschätzung, im Angebot steht dann der vereinbarte Umfang.</p>
+          
+          
+        </div>
+      </details>
+      
+      <details class="faq-item" name="fragen">
+        <summary><span class="faq-question">Wann geht es los und wie lange dauert es?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Den Zeitplan stimmen wir vor Beginn mit Ihnen ab. Zwischen den Spachtelgängen muss die Masse trocknen, das planen wir ein.</p>
+          
+          
+        </div>
+      </details>
+      
+      <details class="faq-item" name="fragen">
+        <summary><span class="faq-question">Wie viel Staub gibt es?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Beim Zuschneiden und Schleifen staubt es. Wie Böden, Möbel und Türen geschützt werden, besprechen wir vorher.</p>
+          
+          
+        </div>
+      </details>
+      
+      <details class="faq-item" name="fragen">
+        <summary><span class="faq-question">Woran erkenne ich saubere Arbeit?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>An der fertigen Fläche: Sie muss zu der Spachtelstufe passen, die vorher vereinbart wurde. Wo Licht flach über die Wand fällt, ist Q4 die richtige Wahl.</p>
+          
+          
+        </div>
+      </details>
+      
+      <details class="faq-item" name="fragen">
+        <summary><span class="faq-question">Und wenn niemand ans Telefon geht?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Auf der Baustelle ist es laut. Schreiben Sie, wann Sie erreichbar sind, dann passt der Rückruf.</p>
+          
+          <p><a href="#rueckruf" class="link-plain">Rückruf wünschen</a></p>
+        </div>
+      </details>
+      
     </div>
+    <p class="section-link-row"><a href="/neji-bau-vorschau/faq/" class="link-plain">Alle Fragen und Antworten</a></p>
   </div>
 </section>
 
-<!-- 8. ANFRAGE -->
+<!-- 7. ANFRAGE -->
 <section class="section section-dim" id="anfrage" aria-labelledby="anfrage-heading">
   <div class="shell anfrage-wrap">
     <div class="anfrage-intro">
-      <h2 class="h-section" id="anfrage-heading">Ihre Anfrage in drei Angaben</h2>
-      <p class="head-lead">Wählen Sie aus, worum es geht, und ergänzen Sie bei Bedarf Maße und Ort. Die fertige Nachricht können Sie direkt in WhatsApp oder als E‑Mail öffnen.</p>
+      <h2 class="h-section" id="anfrage-heading">Anfrage oder Rückruf</h2>
+      <p class="head-lead">Ihre Nachricht geht direkt an Nexhbedin Dauti, den Inhaber von Neji Bau.</p>
+      
+      
+      <p class="inh-link"><a href="tel:+4917623939474" class="inh-tel">0176 23939474</a></p>
+      <p><a href="/neji-bau-vorschau/ueber-uns/" class="link-plain">Mehr über uns</a></p>
+      
     </div>
 
     <div class="anfrage-box" data-anfrage data-wa-base="https://wa.me/4917623939474" data-mail-base="mailto:info@neji-bau.de">
-      <fieldset class="anfrage-fieldset">
-        <legend>Worum geht es?</legend>
-        <div class="anfrage-wahl">
-          <label>
-            <input type="radio" name="anfrage-was" value="Trennwand" checked>
-            <img src="/neji-bau-vorschau/assets/projects/klein/project-22.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-            <span>Trennwand</span>
-          </label>
-          <label>
-            <input type="radio" name="anfrage-was" value="Decke">
-            <img src="/neji-bau-vorschau/assets/projects/klein/project-03.webp" alt="" width="1012" height="1800" loading="lazy" decoding="async">
-            <span>Decke</span>
-          </label>
-          <label>
-            <input type="radio" name="anfrage-was" value="Nur spachteln">
-            <img src="/neji-bau-vorschau/assets/projects/klein/project-34.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-            <span>Nur spachteln</span>
-          </label>
-          <label>
-            <input type="radio" name="anfrage-was" value="Boden">
-            <img src="/neji-bau-vorschau/assets/projects/klein/project-04.webp" alt="" width="1012" height="1800" loading="lazy" decoding="async">
-            <span>Boden</span>
-          </label>
-          <label>
-            <input type="radio" name="anfrage-was" value="Ganzer Raum">
-            <img src="/neji-bau-vorschau/assets/projects/klein/project-14.webp" alt="" width="1012" height="1800" loading="lazy" decoding="async">
-            <span>Ganzer Raum</span>
-          </label>
+      <fieldset class="anfrage-fieldset" id="rueckruf">
+        <legend>Was möchten Sie?</legend>
+        <div class="wahl wahl-art">
+          <label><input type="radio" name="anfrage-art" value="Angebot" checked><span>Ein Angebot</span></label>
+          <label><input type="radio" name="anfrage-art" value="Rückruf"><span>Einen Rückruf</span></label>
         </div>
       </fieldset>
 
-      <div class="anfrage-fields">
+      <fieldset class="anfrage-fieldset">
+        <legend>Worum geht es?</legend>
+        <div class="wahl">
+          <label><input type="radio" name="anfrage-was" value="Trennwand" checked><span>Trennwand</span></label>
+          <label><input type="radio" name="anfrage-was" value="Decke"><span>Decke</span></label>
+          <label><input type="radio" name="anfrage-was" value="Nur spachteln"><span>Nur spachteln</span></label>
+          <label><input type="radio" name="anfrage-was" value="Boden"><span>Boden</span></label>
+          <label><input type="radio" name="anfrage-was" value="Ganzer Raum"><span>Ganzer Raum</span></label>
+        </div>
+      </fieldset>
+
+      <div class="anfrage-fields" data-nur="Angebot">
         <div class="anfrage-field">
-          <label for="anfrageBreite">Breite in Metern</label>
-          <input id="anfrageBreite" name="anfrage-breite" type="text" inputmode="decimal" autocomplete="off" value="">
+          <label for="anfrageBreite">Breite in m</label>
+          <input id="anfrageBreite" name="anfrage-breite" type="text" inputmode="decimal" autocomplete="off">
         </div>
         <div class="anfrage-field">
-          <label for="anfrageHoehe">Höhe oder Tiefe in Metern</label>
-          <input id="anfrageHoehe" name="anfrage-hoehe" type="text" inputmode="decimal" autocomplete="off" value="">
+          <label for="anfrageHoehe">Höhe in m</label>
+          <input id="anfrageHoehe" name="anfrage-hoehe" type="text" inputmode="decimal" autocomplete="off">
         </div>
+        <div class="anfrage-field anfrage-ort">
+          <label for="anfrageOrt">PLZ oder Stadtteil</label>
+          <input id="anfrageOrt" name="anfrage-ort" type="text" autocomplete="postal-code">
+        </div>
+      </div>
+
+      <div class="anfrage-zeit" data-nur="Rückruf" hidden>
+        <fieldset class="anfrage-fieldset">
+          <legend>Wann erreichen wir Sie?</legend>
+          <div class="wahl">
+          <label><input type="radio" name="rueckruf-tag" value="heute"><span>Heute</span></label>
+          <label><input type="radio" name="rueckruf-tag" value="morgen" checked><span>Morgen</span></label>
+          <label><input type="radio" name="rueckruf-tag" value="diese Woche"><span>Diese Woche</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="anfrage-fieldset">
+          <legend class="visually-hidden">Uhrzeit</legend>
+          <div class="wahl">
+          <label><input type="radio" name="rueckruf-zeit" value="vormittags"><span>Vormittags</span></label>
+          <label><input type="radio" name="rueckruf-zeit" value="mittags"><span>Mittags</span></label>
+          <label><input type="radio" name="rueckruf-zeit" value="nachmittags" checked><span>Nachmittags</span></label>
+          <label><input type="radio" name="rueckruf-zeit" value="nach 17 Uhr"><span>Nach 17 Uhr</span></label>
+          </div>
+        </fieldset>
         <div class="anfrage-field">
-          <label for="anfrageOrt">PLZ oder Stadtteil (optional)</label>
-          <input id="anfrageOrt" name="anfrage-ort" type="text" autocomplete="postal-code" value="">
+          <label for="rueckrufTelefon">Ihre Telefonnummer</label>
+          <input id="rueckrufTelefon" name="rueckruf-telefon" type="tel" autocomplete="tel">
         </div>
       </div>
 
@@ -463,112 +570,23 @@ Fotos schicke ich gleich mit.</div>
 
       <div class="anfrage-actions">
         <a class="btn btn-whatsapp" id="anfrageWa" href="https://wa.me/4917623939474?text=Hallo%20Neji%20Bau%2C%20ich%20habe%20eine%20Anfrage%3A%20Trennwand.%0AFotos%20schicke%20ich%20gleich%20mit." rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.3c0 3.6 3.1 6.7 6.7 6.7l.9-1.7-2-1-1 .9a5 5 0 01-2.8-2.8l.9-1-1-2z"/></svg>In WhatsApp öffnen</a>
-        <a class="btn btn-ink" id="anfrageMail" href="mailto:info@neji-bau.de?subject=Anfrage%20%C3%BCber%20die%20Website&amp;body=Hallo%20Neji%20Bau%2C%20ich%20habe%20eine%20Anfrage%3A%20Trennwand.%0D%0AFotos%20schicke%20ich%20gleich%20mit."><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>Als E‑Mail öffnen</a>
+        <a class="btn btn-ghost" id="anfrageMail" href="mailto:info@neji-bau.de?subject=Anfrage%20%C3%BCber%20die%20Website&amp;body=Hallo%20Neji%20Bau%2C%20ich%20habe%20eine%20Anfrage%3A%20Trennwand.%0D%0AFotos%20schicke%20ich%20gleich%20mit."><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>Als E‑Mail öffnen</a>
       </div>
 
-      <div class="anfrage-notes">
-        <p>Fotos hängen Sie danach selbst an. Diese Seite speichert und verschickt nichts.</p>
-        <p>Lieber ohne WhatsApp? Die E‑Mail kommt genauso an.</p>
-      </div>
+      <p class="anfrage-notes">Diese Seite speichert und verschickt nichts. Fotos hängen Sie in WhatsApp oder der E‑Mail an.</p>
     </div>
   </div>
 </section>
 
 
-<!-- 9. RÜCKRUF -->
-<section class="section" id="rueckruf" aria-labelledby="rueckruf-heading">
-  <div class="shell anfrage-wrap">
-    <div class="anfrage-intro">
-      <h2 class="h-section" id="rueckruf-heading">Niemand erreicht? Rückruf wünschen</h2>
-    </div>
-
-    <div class="anfrage-box" data-rueckruf data-wa-base="https://wa.me/4917623939474" data-mail-base="mailto:info@neji-bau.de">
-      <fieldset class="anfrage-fieldset">
-        <legend>Tag</legend>
-        <div class="rueckruf-wahl">
-          <label>
-            <input type="radio" name="rueckruf-tag" value="heute">
-            <span>Heute</span>
-          </label>
-          <label>
-            <input type="radio" name="rueckruf-tag" value="morgen" checked>
-            <span>Morgen</span>
-          </label>
-          <label>
-            <input type="radio" name="rueckruf-tag" value="diese Woche">
-            <span>Diese Woche</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset class="anfrage-fieldset">
-        <legend>Uhrzeit</legend>
-        <div class="rueckruf-wahl">
-          <label>
-            <input type="radio" name="rueckruf-zeit" value="vormittags">
-            <span>Vormittags</span>
-          </label>
-          <label>
-            <input type="radio" name="rueckruf-zeit" value="mittags">
-            <span>Mittags</span>
-          </label>
-          <label>
-            <input type="radio" name="rueckruf-zeit" value="nachmittags" checked>
-            <span>Nachmittags</span>
-          </label>
-          <label>
-            <input type="radio" name="rueckruf-zeit" value="nach 17 Uhr">
-            <span>Nach 17 Uhr</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <div class="anfrage-field rueckruf-tel">
-        <label for="rueckrufTelefon">Ihre Telefonnummer <span class="rueckruf-hint">(nur für die E‑Mail nötig)</span></label>
-        <input id="rueckrufTelefon" name="rueckruf-telefon" type="tel" autocomplete="tel" value="">
-      </div>
-
-      <div class="anfrage-erg" id="rueckrufText">Hallo, bitte rufen Sie mich zurück. Ich bin morgen nachmittags erreichbar.</div>
-
-      <div class="anfrage-actions">
-        <a class="btn btn-whatsapp" id="rueckrufWa" href="https://wa.me/4917623939474?text=Hallo%2C%20bitte%20rufen%20Sie%20mich%20zur%C3%BCck.%20Ich%20bin%20morgen%20nachmittags%20erreichbar." rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.3c0 3.6 3.1 6.7 6.7 6.7l.9-1.7-2-1-1 .9a5 5 0 01-2.8-2.8l.9-1-1-2z"/></svg>In WhatsApp öffnen</a>
-        <a class="btn btn-ink" id="rueckrufMail" href="mailto:info@neji-bau.de?subject=R%C3%BCckrufwunsch%20%C3%BCber%20die%20Website&amp;body=Hallo%2C%20bitte%20rufen%20Sie%20mich%20zur%C3%BCck.%20Ich%20bin%20morgen%20nachmittags%20erreichbar."><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>Als E‑Mail öffnen</a>
-      </div>
-
-      <div class="anfrage-notes">
-        <p>Den Zeitpunkt bestätigt Herr Dauti selbst.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- 10. INHABER -->
-
-<section class="section section-dim" id="inhaber" aria-labelledby="inhaber-heading">
-  <div class="shell">
-    
+<!-- 8. ARCHITEKTEN -->
+<section class="section" aria-labelledby="arch-heading">
+  <div class="shell architekten-zeile">
     <div>
-      <h2 class="h-section" id="inhaber-heading">Ihr Ansprechpartner ist der Inhaber</h2>
-      <p class="inh-copy">Nexhbedin Dauti führt Neji Bau. Anfragen und Absprachen laufen direkt über ihn.</p>
-      <p class="inh-link"><a href="tel:+4917623939474" class="inh-tel">0176 23939474</a></p>
-      <p><a href="/neji-bau-vorschau/ueber-uns/" class="link-plain">Mehr über Neji Bau</a></p>
+      <h2 id="arch-heading">Für Architekten und Bauleiter</h2>
+      <p>Ständerwerk, Rasterdecken und Spachteln nach Plan.</p>
     </div>
-  </div>
-  
-</section>
-
-<!-- 10. ABSCHLUSS -->
-<section class="abschluss" aria-labelledby="cta-heading">
-  <img src="/neji-bau-vorschau/assets/projects/project-34.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-  <div class="shell abschluss-inner">
-    <h2 id="cta-heading">Zeigen Sie uns Ihren Raum</h2>
-    <p>Zwei, drei Fotos und ungefähre Maße genügen für den Anfang.</p>
-    <div class="abschluss-actions">
-      <a href="https://wa.me/4917623939474?text=Hallo%20Neji%20Bau%2C%20ich%20m%C3%B6chte%20ein%20Projekt%20besprechen." class="btn btn-whatsapp" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.3c0 3.6 3.1 6.7 6.7 6.7l.9-1.7-2-1-1 .9a5 5 0 01-2.8-2.8l.9-1-1-2z"/></svg>Fotos per WhatsApp schicken</a>
-      <a href="tel:+4917623939474" class="btn btn-ghost"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>0176 23939474</a>
-      <a href="mailto:info@neji-bau.de?subject=Anfrage%20%C3%BCber%20die%20Website" class="btn btn-ghost">info@neji-bau.de</a>
-    </div>
+    <a href="/neji-bau-vorschau/fuer-architekten/" class="btn btn-ghost">Zur Seite für Architekten</a>
   </div>
 </section>
 
@@ -580,7 +598,7 @@ Fotos schicke ich gleich mit.</div>
         <a href="/neji-bau-vorschau/" class="footer-logo" aria-label="Neji Bau, Trockenbau und Innenausbau, zur Startseite">
           <img src="/neji-bau-vorschau/assets/logo/neji-bau-logo-dunkel.svg" alt="Neji Bau, Trockenbau und Innenausbau" width="948" height="280">
         </a>
-        <p class="footer-tag">Trockenbau und Innenausbau in Düsseldorf. Direkter Kontakt per Telefon oder WhatsApp.</p>
+        <p class="footer-tag">Trockenbau und Innenausbau in Düsseldorf</p>
       </div>
 
       <div class="footer-col">
@@ -613,8 +631,6 @@ Fotos schicke ich gleich mit.</div>
           <li><a href="/neji-bau-vorschau/kontakt/">Kontakt</a></li>
           <li><a href="/neji-bau-vorschau/faq/">Häufige Fragen</a></li>
           <li><a href="/neji-bau-vorschau/einsatzgebiet/">Einsatzgebiet</a></li>
-          <li><a href="/neji-bau-vorschau/impressum/">Impressum</a></li>
-          <li><a href="/neji-bau-vorschau/datenschutz/">Datenschutz</a></li>
         </ul>
       </div>
 
