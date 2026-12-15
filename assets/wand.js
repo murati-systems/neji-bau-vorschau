@@ -1,4 +1,4 @@
-// Aktive Schrittschwellen und Sprungziele (mit Pausen zwischen den Schritten)
+// Ab welchem Fortschritt ein Schritt gilt und wohin ein Tipp auf ihn führt
 const SCHRITT_SCHWELLEN = [0.0, 0.06, 0.29, 0.51, 0.73];
 const SCHRITT_ZIELE = [0.0, 0.25, 0.48, 0.69, 0.95];
 
@@ -140,7 +140,6 @@ function initWandszene() {
   if (!document.documentElement.classList.contains("wand-js")) return;
 
   const szene = document.querySelector(".wand-szene");
-  const sticky = document.querySelector(".wand-sticky");
   const buehne = document.querySelector("[data-wand-stage]");
   const stapel = buehne?.querySelector(".wand-stapel");
   const ebenenWrap = buehne?.querySelector(".wand-ebenen");
@@ -159,6 +158,10 @@ function initWandszene() {
   let rafId = 0;
   let aktiverSchritt = -1;
   let letzterFortschritt = -1;
+  let ziel = 0; // wohin die Wand will, 0 bis 1
+  let stand = 0; // was gerade gezeichnet ist
+  let vonHand = false; // nach einem Tipp steuert das Scrollen nicht mehr mit
+  let letztesSeitenrad = -Infinity;
   const letzteWerte = new Array(TEIL_EBENEN.length).fill(-1);
 
   function setzeAktivenSchritt(index) {
@@ -256,15 +259,27 @@ function initWandszene() {
     }
   }
 
+  // Mit Maus läuft der Aufbau nur über das Rad auf der Box, sonst mit dem Weg der Box durchs Bild
+  const mitMaus = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const kopf = document.getElementById("siteHeader");
+
   function kopfHoehe() {
-    return parseFloat(getComputedStyle(sticky).top) || 0;
+    return kopf ? Math.max(0, kopf.getBoundingClientRect().bottom) : 0;
+  }
+
+  function zielAusLage() {
+    const r = buehne.getBoundingClientRect();
+    const anfang = window.innerHeight - r.height * 0.9; // Bild fast ganz da, der Satz darunter kommt ins Bild
+    const ende = kopfHoehe() - r.height * 0.5;
+    return clamp01((anfang - r.top) / Math.max(1, anfang - ende));
   }
 
   function berechneUndZeichne() {
     rafId = 0;
-    const rect = szene.getBoundingClientRect();
-    const scrollSpanne = szene.offsetHeight - sticky.offsetHeight;
-    const p = scrollSpanne > 0 ? clamp01((kopfHoehe() - rect.top) / scrollSpanne) : 0;
+    if (!mitMaus.matches && !vonHand) ziel = zielAusLage();
+    stand = Math.abs(ziel - stand) < 0.002 ? ziel : stand + (ziel - stand) * 0.16;
+    if (stand !== ziel) planeZeichnen();
+    const p = stand;
 
     if (Math.abs(p - letzterFortschritt) >= 0.0005 || aktiverSchritt === -1) {
       letzterFortschritt = p;
@@ -362,9 +377,8 @@ function initWandszene() {
       (entries) => {
         for (const entry of entries) {
           istSichtbar = entry.isIntersecting;
-          if (istSichtbar) {
-            planeZeichnen();
-          }
+          if (istSichtbar) planeZeichnen();
+          else vonHand = false;
         }
       },
       { threshold: 0 }
@@ -378,13 +392,30 @@ function initWandszene() {
   window.addEventListener("scroll", planeZeichnen, { passive: true });
   window.addEventListener("resize", planeZeichnen, { passive: true });
 
-  // Tastatur- und Klickbedienung auf der 5-teiligen Fortschrittslinie
+  // Das Rad blättert nur, wenn die Box ganz zu sehen ist und die Bewegung auf ihr beginnt.
+  // Am Anfang und am Ende, beim Zoomen und beim Durchscrollen gehört es der Seite.
+  window.addEventListener("wheel", (e) => {
+    if (!e.defaultPrevented) letztesSeitenrad = e.timeStamp;
+  }, { passive: true });
+
+  buehne.addEventListener("wheel", (e) => {
+    if (!mitMaus.matches || !ebenenGeladen || !e.cancelable || e.ctrlKey || e.shiftKey || !e.deltaY) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (e.timeStamp - letztesSeitenrad < 200) return;
+    const r = buehne.getBoundingClientRect();
+    if (r.top < kopfHoehe() - 1 || r.bottom > window.innerHeight + 1) return;
+    if (e.deltaY > 0 ? ziel >= 1 : ziel <= 0) return;
+    e.preventDefault();
+    const pixel = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+    ziel = clamp01(ziel + Math.max(-120, Math.min(120, pixel)) / 900);
+    planeZeichnen();
+  }, { passive: false });
+
+  // Tastatur, Klick und Tipp auf der fünfteiligen Linie
   function springeZuSchritt(index) {
-    const scrollSpanne = szene.offsetHeight - sticky.offsetHeight;
-    if (scrollSpanne <= 0) return;
-    const szeneTop = window.scrollY + szene.getBoundingClientRect().top;
-    const zielY = szeneTop + SCHRITT_ZIELE[index] * scrollSpanne - kopfHoehe();
-    window.scrollTo({ top: zielY, behavior: "smooth" });
+    vonHand = true;
+    ziel = SCHRITT_ZIELE[index];
+    planeZeichnen();
   }
 
   segmentButtons.forEach((btn, index) => {

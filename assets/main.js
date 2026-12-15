@@ -1,20 +1,12 @@
 (function () {
   "use strict";
 
-  // Titelbild: erst aufziehen, wenn die fertige Wand geladen ist
-  var fertig = document.querySelector(".held-fertig img");
-  if (fertig) {
-    var aufziehen = function () { fertig.parentNode.classList.add("ist-da"); };
-    if (fertig.complete && fertig.naturalWidth) aufziehen();
-    else fertig.addEventListener("load", aufziehen);
-  }
-
-  // Über dem Anfrageformular würde die Leiste Antworten verdecken
-  var anfrageTeil = document.getElementById("anfrage");
-  if (anfrageTeil && window.IntersectionObserver) {
+  // Die Leiste fehlt nur, solange die Klick-Anfrage in ihrem Streifen am unteren Rand liegt
+  var anfrageBox = document.querySelector(".anfrage-box");
+  if (anfrageBox && window.IntersectionObserver) {
     new IntersectionObserver(function (e) {
-      document.getElementById("leiste").classList.toggle("ist-weg", e[0].isIntersecting);
-    }, { rootMargin: "0px 0px -35% 0px" }).observe(anfrageTeil);
+      document.getElementById("leiste").classList.toggle("ist-weg", e[e.length - 1].isIntersecting);
+    }, { rootMargin: "-90% 0px 0px 0px" }).observe(anfrageBox);
   }
 
   // Feste Leiste auf dem Handy: geschlossen bleibt sie für diesen Besuch zu

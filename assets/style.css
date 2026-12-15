@@ -20,9 +20,9 @@
   --whatsapp: #1A5030;
   --wa: var(--whatsapp);
   --wa-hover: #123B23;
-  --akzent: #B8501C;
+  --akzent: #E5823F;
   --akzent-text: #B8501C;
-  --auf-akzent: #FFFEFC;
+  --auf-akzent: #1F2421;
   --orange: #E5823F;
   --auf-farbe: #FFFEFC;
   --focus: #FFFEFC;
@@ -52,13 +52,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 80px;
 }
-
-/* Farbauswahl der Vorschau, Farbe 1 ist der Standard */
-:root[data-farbe="2"] { --akzent: var(--orange); --auf-akzent: var(--ink); }
-
-/* Schriftpaare der Vorschau, Paar 1 ist der Standard */
-:root[data-schrift="2"] { --font-display: "Big Shoulders", "Arial Narrow", sans-serif; --font-body: "Public Sans", system-ui, sans-serif; --display-gewicht: 800; --display-enge: 0; --display-faktor: 1.24; }
-:root[data-schrift="3"] { --font-display: "Fraunces", Georgia, serif; --font-body: "Source Sans 3", system-ui, sans-serif; --display-gewicht: 500; --display-enge: -0.02em; --display-faktor: 1.06; --text-faktor: 1.06; }
 
 *,
 *::before,
@@ -149,17 +142,6 @@ h1, h2 { font-weight: 800; }
   outline-color: var(--focus);
 }
 
-.vergleich { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.4rem 0.75rem; background: var(--card); color: var(--ink); font-size: 0.95rem; font-weight: 600; }
-.vergleich a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border: 2px solid var(--ink); border-radius: var(--radius); }
-.vergleich button { min-height: 2.75rem; min-width: 2.75rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
-.vergleich button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
-.vergleich-farben { display: inline-flex; align-items: center; gap: 0.35rem; }
-@media (max-width: 620px) {
-  .vergleich { gap: 0.3rem 0.6rem; padding: 0.3rem 0.5rem; font-size: 0.8rem; }
-  .vergleich a, .vergleich button { min-height: 2.25rem; border-width: 1px; }
-  .vergleich button { min-width: 2.25rem; }
-}
-.vergleich a[aria-current] { background: var(--ink); color: var(--card); }
 .platzhalter {
   border: 2px dashed color-mix(in srgb, currentColor 55%, transparent);
   border-radius: var(--radius);
@@ -444,16 +426,6 @@ h1, h2 { font-weight: 800; }
 .held h1 { max-width: 13ch; }
 .held-lead { max-width: 40ch; margin: 1rem 0 1.5rem; color: var(--steel); font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
 .held-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-/* Bild 1: Der Rohbau wird zur fertigen Wand, sobald das zweite Bild geladen ist */
-.held-fertig { clip-path: inset(0 0 0 100%); }
-/* 46 % ist die Plattenkante im Bild: links bleibt das Ständerwerk stehen */
-.held-fertig.ist-da { clip-path: inset(0 0 0 46%); animation: wand-schliessen 2s cubic-bezier(0.6, 0, 0.2, 1) 0.8s backwards; }
-@keyframes wand-schliessen { from { clip-path: inset(0 0 0 100%); } }
-@media (prefers-reduced-motion: reduce) { .held-fertig.ist-da { animation: none; } }
-:root[data-bild="2"] .held-fertig { clip-path: none; animation: none; }
-.held-schnitt, :root[data-bild="3"] .held-fertig { display: none; }
-:root[data-bild="3"] .held-schnitt { display: block; }
-.held-schnitt img { object-position: 50% 18%; }
 
 /* ============================================================
    Services grid (Startseite & Unterseiten)
@@ -1621,7 +1593,6 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 .skript-fehlt :is(.klick-kopf, .klick-schritt:not(.klick-ende)) { display: none; }
 .skript-fehlt .klick-ende[hidden] { display: grid; min-height: 0; }
 @media (min-width: 900px) { .klick-bild { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-:root[data-schrift="3"] body { font-size: calc(var(--text-faktor) * 1.05rem); }
 @media (min-width: 1001px) {
   .held { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(760px, calc(100svh - var(--header-h))); }
   .held-bild { order: 2; aspect-ratio: auto; }

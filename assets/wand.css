@@ -1,7 +1,7 @@
-/* Scroll-Wand auf der Startseite. Ohne Skript und bei reduzierter Bewegung: Standbild mit Liste. */
+/* Wand auf der Startseite, läuft nur in ihrer Box. Ohne Skript und bei reduzierter Bewegung: Standbild mit Liste. */
 .wand-szene {
   position: relative;
-  height: 300svh;
+  overflow: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -15,21 +15,11 @@
   box-sizing: border-box;
 }
 
-.wand-sticky {
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100svh - var(--header-h));
-  overflow: hidden;
-  display: flex;
-  align-items: stretch;
-  background: var(--paper);
-}
-
 .wand-raster {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 16px 12px 84px;
+  padding: 56px 12px 48px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
@@ -221,7 +211,11 @@
   color: var(--steel);
 }
 
-/* Desktop 1440px: Wand links groß (>= 640 px hoch), Text rechts, unten 80 px frei */
+/* Nur wer mit Maus kommt, kann das Rad benutzen */
+.wand-hinweis { display: none; margin: 0; font-size: 0.9375rem; color: var(--steel); }
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) { .wand-hinweis { display: block; } }
+
+/* Desktop: Wand links groß, Text rechts */
 @media (min-width: 621px) and (max-width: 959px) {
   .wand-buehne { width: min(560px, max(200px, calc((100svh - var(--header-h) - 300px) * 0.75))); }
   .wand-fortschritt, .wand-schritte { width: min(460px, 100%); }
@@ -229,7 +223,7 @@
 
 @media (min-width: 960px) {
   .wand-raster {
-    padding: 24px 48px 88px;
+    padding: 88px 48px;
     grid-template-columns: auto minmax(340px, 440px);
     grid-template-rows: auto;
     justify-content: center;
@@ -282,17 +276,7 @@
 }
 
 /* Fallback ohne JavaScript & bei reduzierter Bewegung */
-html:not(.wand-js) .wand-szene {
-  height: auto;
-}
-
-html:not(.wand-js) .wand-sticky {
-  position: static;
-  height: auto;
-  overflow: visible;
-  padding-block: 24px;
-}
-
+html:not(.wand-js) .wand-hinweis,
 html:not(.wand-js) .wand-fortschritt,
 html:not(.wand-js) .wand-ebenen {
   display: none;

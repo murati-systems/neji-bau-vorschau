@@ -22,37 +22,17 @@
 
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/neji-bau-vorschau/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/neji-bau-vorschau/assets/style.css">
+  <link rel="stylesheet" href="/neji-bau-vorschau/assets/fonts/fonts.css?v=7bbc92c1">
+  <link rel="stylesheet" href="/neji-bau-vorschau/assets/style.css?v=7d5655b8">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/neji-bau-vorschau/assets/apple-touch-icon.png">
   
-  <script>try { document.documentElement.dataset.farbe = localStorage.getItem("farbe") || "1"; document.documentElement.dataset.schrift = localStorage.getItem("schrift") || "1"; document.documentElement.dataset.bild = localStorage.getItem("bild") || "1"; } catch (e) {}</script>
   
 </head>
 <body class="page-start">
   
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
-
-  
-  <aside class="vergleich" aria-label="Vorschau">
-    <a href="https://neji-bau.de/" target="_blank" rel="noopener">Heute live</a>
-    
-    <span class="vergleich-farben" role="group" aria-label="Farbe wählen">Farbe
-      <button type="button" data-wahl="farbe" value="1" aria-label="Farbe 1" aria-pressed="true">1</button><button type="button" data-wahl="farbe" value="2" aria-label="Farbe 2" aria-pressed="false">2</button>
-    </span>
-    
-    <span class="vergleich-farben" role="group" aria-label="Schrift wählen">Schrift
-      <button type="button" data-wahl="schrift" value="1" aria-label="Schrift 1" aria-pressed="true">1</button><button type="button" data-wahl="schrift" value="2" aria-label="Schrift 2" aria-pressed="false">2</button><button type="button" data-wahl="schrift" value="3" aria-label="Schrift 3" aria-pressed="false">3</button>
-    </span>
-    
-    <span class="vergleich-farben" role="group" aria-label="Bild wählen">Bild
-      <button type="button" data-wahl="bild" value="1" aria-label="Bild 1" aria-pressed="true">1</button><button type="button" data-wahl="bild" value="2" aria-label="Bild 2" aria-pressed="false">2</button><button type="button" data-wahl="bild" value="3" aria-label="Bild 3" aria-pressed="false">3</button>
-    </span>
-    
-  </aside>
-  
 
   <header class="site-header" id="siteHeader" data-header>
     <div class="shell header-inner">
@@ -157,21 +137,12 @@
 
 
 <!-- 1. EINSTIEG: KI-Bilder, im Impressum so benannt -->
-
-
 <section class="held" aria-labelledby="hero-title">
   <div class="held-bild">
-    <picture class="held-roh">
+    
+    <picture>
       <source type="image/avif" srcset="/neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-480.avif 480w, /neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-864.avif 864w" sizes="(max-width: 1000px) 100vw, 50vw">
       <img src="/neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-864.webp" srcset="/neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-480.webp 480w, /neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-864.webp 864w" sizes="(max-width: 1000px) 100vw, 50vw" alt="Neue Trennwand im Bau: links offenes Metallständerwerk, rechts beplankt und verspachtelt" width="864" height="1152" fetchpriority="high" decoding="async">
-    </picture>
-    <picture class="held-fertig">
-      <source type="image/avif" srcset="/neji-bau-vorschau/assets/bilder/titel-1-hoch-cf734f5b-480.avif 480w, /neji-bau-vorschau/assets/bilder/titel-1-hoch-cf734f5b-864.avif 864w" sizes="(max-width: 1000px) 100vw, 50vw">
-      <img src="/neji-bau-vorschau/assets/bilder/titel-1-hoch-cf734f5b-864.webp" srcset="/neji-bau-vorschau/assets/bilder/titel-1-hoch-cf734f5b-480.webp 480w, /neji-bau-vorschau/assets/bilder/titel-1-hoch-cf734f5b-864.webp 864w" sizes="(max-width: 1000px) 100vw, 50vw" alt="" width="864" height="1152" fetchpriority="low" decoding="async">
-    </picture>
-    <picture class="held-schnitt">
-      <source type="image/avif" srcset="/neji-bau-vorschau/assets/bilder/titel-3-hoch-5d5ca79e-480.avif 480w, /neji-bau-vorschau/assets/bilder/titel-3-hoch-5d5ca79e-864.avif 864w" sizes="(max-width: 1000px) 100vw, 50vw">
-      <img src="/neji-bau-vorschau/assets/bilder/titel-3-hoch-5d5ca79e-864.webp" srcset="/neji-bau-vorschau/assets/bilder/titel-3-hoch-5d5ca79e-480.webp 480w, /neji-bau-vorschau/assets/bilder/titel-3-hoch-5d5ca79e-864.webp 864w" sizes="(max-width: 1000px) 100vw, 50vw" alt="Aufgeschnittenes Wandmuster mit Profil, Dämmung und zwei Lagen Gipsplatte" width="864" height="1152" loading="lazy" decoding="async">
     </picture>
   </div>
   <div class="shell held-inner">
@@ -442,11 +413,10 @@
   </div>
 </section>
 
-<!-- 5. WAND: baut sich beim Scrollen auf (KI-Bilder, im Impressum so benannt) -->
-<link rel="stylesheet" href="/neji-bau-vorschau/assets/wand.css">
+<!-- 5. WAND: baut sich nur in ihrer Box auf (KI-Bilder, im Impressum so benannt) -->
+<link rel="stylesheet" href="/neji-bau-vorschau/assets/wand.css?v=236aebfa">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce), (max-height: 640px)").matches) document.documentElement.classList.add("wand-js");</script>
 <section class="wand-szene wandszene" id="wand" aria-labelledby="wand-heading">
-  <div class="wand-sticky">
     <div class="wand-raster">
       <div class="wand-buehne" data-wand-stage='{ "layer-1-staenderwerk": "/neji-bau-vorschau/assets/bilder/layer-1-staenderwerk-ac5d2660.webp", "layer-2-daemmung": "/neji-bau-vorschau/assets/bilder/layer-2-daemmung-c9a10d08.webp", "layer-3a-platte-innen": "/neji-bau-vorschau/assets/bilder/layer-3a-platte-innen-b9951941.webp", "layer-3b-platte-aussen": "/neji-bau-vorschau/assets/bilder/layer-3b-platte-aussen-b0d958b7.webp", "layer-4-spachtelung": "/neji-bau-vorschau/assets/bilder/layer-4-spachtelung-ceaa18b7.webp", "layer-5-fertig": "/neji-bau-vorschau/assets/bilder/layer-5-fertig-23333ef0.webp" }'>
         <div class="wand-stapel">
@@ -499,11 +469,11 @@
           </li>
           
         </ol>
+        <p class="wand-hinweis">Mausrad über dem Bild oder Klick auf einen Strich zeigt die nächste Schicht.</p>
       </div>
     </div>
-  </div>
 </section>
-<script type="module" src="/neji-bau-vorschau/assets/wand.js" onerror="document.documentElement.classList.remove('wand-js')"></script>
+<script type="module" src="/neji-bau-vorschau/assets/wand.js?v=8da25fe3" onerror="document.documentElement.classList.remove('wand-js')"></script>
 
 <!-- 6. ABLAUF -->
 <section class="section" id="ablauf" aria-labelledby="flow-heading">
@@ -713,7 +683,7 @@ Fotos schicke ich gleich mit.</div>
   </div>
 </section>
 
-<script src="/neji-bau-vorschau/assets/anfrage.js" defer onerror="document.documentElement.classList.add('skript-fehlt')"></script>
+<script src="/neji-bau-vorschau/assets/anfrage.js?v=7e7310df" defer onerror="document.documentElement.classList.add('skript-fehlt')"></script>
 
 
 <!-- 8. ARCHITEKTEN -->
@@ -806,20 +776,6 @@ Fotos schicke ich gleich mit.</div>
     <button type="button" class="mobile-bar-zu" aria-label="Leiste ausblenden" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 
-  
-  <script>
-    (function () {
-      var root = document.documentElement, btns = document.querySelectorAll("[data-wahl]");
-      var zeige = function () { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.value === (root.dataset[b.dataset.wahl] || "1"))); }); };
-      btns.forEach(function (b) { b.addEventListener("click", function () {
-        root.dataset[b.dataset.wahl] = b.value;
-        try { localStorage.setItem(b.dataset.wahl, b.value); } catch (e) {}
-        zeige();
-      }); });
-      zeige();
-    })();
-  </script>
-  
-  <script src="/neji-bau-vorschau/assets/main.js" defer></script>
+  <script src="/neji-bau-vorschau/assets/main.js?v=3d03f031" defer></script>
 </body>
 </html>
