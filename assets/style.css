@@ -62,6 +62,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
   scroll-padding-top: var(--header-h);
+  scroll-padding-bottom: 5rem;
   overflow-x: clip;
 }
 
@@ -482,8 +483,8 @@ h1, h2 { font-weight: 800; }
    Startseite: 2. Was in Ihrer Wand steckt (Skizze A)
    ============================================================ */
 .wand {
-  background: var(--deep);
-  color: var(--deep-ink);
+  background: var(--card);
+  color: var(--ink);
   padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
 }
 .wand-head {
@@ -521,7 +522,7 @@ h1, h2 { font-weight: 800; }
   background-color: var(--deep);
   background-size: cover;
   background-position: center;
-  border-right: 3px solid var(--deep);
+  border-right: 1px solid var(--card);
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 .wand-btn:last-child { border-right: 0; }
@@ -1485,7 +1486,7 @@ h1, h2 { font-weight: 800; }
 }
 
 @media (max-width: 400px) {
-  .btn { padding-inline: 0.9rem; white-space: nowrap; }
+  .btn { padding-inline: 0.9rem; }
   .wand-btn[aria-pressed="true"] { flex: 1.9; }
 }
 
@@ -1564,8 +1565,6 @@ h1, h2 { font-weight: 800; }
 
 /* Fotos bleiben farbecht: neutraler Schatten statt grünem Schleier */
 .held { --deep: var(--foto-dunkel); }
-.held .btn-whatsapp { background: var(--auf-farbe); border-color: var(--auf-farbe); color: var(--accent); }
-.held .btn-whatsapp:hover { background: var(--paper); border-color: var(--paper); }
 .anfrage-actions .btn-ink { background: transparent; border-color: var(--ink); color: var(--ink); }
 .anfrage-actions .btn-ink:hover { background: var(--ink); color: var(--auf-farbe); }
 .page-hero { background: var(--paper); padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem); min-height: 0; }
@@ -1580,10 +1579,10 @@ h1, h2 { font-weight: 800; }
 .section-head { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
 .section-dim { border-block: 1px solid var(--line); }
 .section-dim + .section, .section + .section-dim { border-top: 0; }
-.held-arbeiten { display: none; }
+.held-arbeiten { display: none; align-items: center; min-height: 48px; padding-inline: 0.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
 
 /* Leistungen als Kacheln */
-.leistung-kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.leistung-kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .leistung-kacheln a { display: grid; align-content: space-between; gap: 1rem; height: 100%; min-height: 7.75rem; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; transition: border-color 0.2s var(--ease); }
 .leistung-kacheln a:hover { border-color: var(--accent); }
 .leistung-kacheln .icon { width: 1.75rem; height: 1.75rem; color: var(--akzent); }
@@ -1594,7 +1593,7 @@ h1, h2 { font-weight: 800; }
 .foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .foto a:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
 .foto figcaption { padding-top: 0.5rem; font-weight: 600; line-height: 1.3; }
-.arbeiten-fotos { display: grid; gap: 1.5rem; }
+.arbeiten-fotos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .arbeiten-wege { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 .arbeiten-wege .btn { flex: 1 1 9rem; }
 .project-gallery, .auftrag-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 0.75rem; columns: auto; }
@@ -1616,10 +1615,10 @@ h1, h2 { font-weight: 800; }
 .vn.ist-regler { display: block; }
 .ist-regler .vn-vorher { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--teil)) 0 0); }
 .ist-regler::after { content: ""; position: absolute; inset-block: 0; left: var(--teil); width: 3px; margin-left: -1.5px; background: var(--card); pointer-events: none; }
-.vn input { position: absolute; inset: 0; width: calc(100% + 3rem); height: 100%; margin: 0 -1.5rem; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; }
+.vn input { position: absolute; inset: 0; width: calc(100% + 2.5rem); height: 100%; margin: 0 -1.25rem; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; }
 .vn input::-webkit-slider-runnable-track { height: 100%; }
-.vn input::-webkit-slider-thumb { appearance: none; width: 3rem; height: 3rem; margin-top: 70%; border: 3px solid var(--card); border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 60% no-repeat; }
-.vn input::-moz-range-thumb { width: 3rem; height: 3rem; box-sizing: border-box; border: 3px solid var(--card); border-radius: 50%; background: var(--accent); }
+.vn input::-webkit-slider-thumb { appearance: none; width: 2.5rem; height: 2.5rem; margin-top: 70%; border: 3px solid var(--card); border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 60% no-repeat; }
+.vn input::-moz-range-thumb { width: 2.5rem; height: 2.5rem; box-sizing: border-box; border: 3px solid var(--card); border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center / 60% no-repeat; }
 .vn input:focus-visible { outline: 0; }
 .vn:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
@@ -1683,9 +1682,9 @@ h1, h2 { font-weight: 800; }
 
 @media (max-width: 620px) {
   .footer-list a { padding-block: 0.3rem; line-height: 1.3; }
-  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .footer-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1.5rem 1rem; }
   .footer-contact { grid-column: 1 / -1; }
-  .footer-contact .footer-list { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .footer-contact .footer-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); column-gap: 1rem; }
   .footer-brand { gap: 0.75rem; }
   .footer-tag { font-size: 1rem; }
 }
@@ -1712,12 +1711,32 @@ h1, h2 { font-weight: 800; }
 /* Ruhiges Einblenden, nur wo der Browser es ohne Skript kann */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .foto, .leistung-kacheln li, .ablauf-schritte li { animation: auftauchen linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .foto img, .leistung-kacheln .icon { animation: auftauchen linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   }
 }
-@keyframes auftauchen { from { opacity: 0.25; transform: translateY(22px); } }
+@keyframes auftauchen { from { opacity: 0.15; scale: 0.96; } }
 @media (prefers-reduced-motion: reduce) {
   .wand-btn, .leistung-kacheln a, .wahl label { transition: none; transform: none; }
 }
 .gross-bahn figure:not(:has(img)) { grid-template-rows: 1fr; align-items: end; }
-.arbeiten-wege .btn { white-space: nowrap; padding-inline: 0.75rem; }
+.arbeiten-wege .btn { padding-inline: 0.75rem; white-space: nowrap; }
+
+/* Große Schrift: umbrechen statt abschneiden */
+.btn { max-width: 100%; min-width: 0; white-space: normal; text-align: center; }
+h1, h2, h3, .big-phone, .inh-tel { overflow-wrap: break-word; hyphens: auto; }
+.held h1 { font-size: clamp(min(2.9rem, 13vw), 7vw, 6rem); }
+.page-hero h1 { font-size: clamp(min(2.5rem, 11vw), 5.5vw, 4.25rem); }
+.h-section, .wand-head h2 { font-size: clamp(min(2.1rem, 10vw), 4.6vw, 3.6rem); }
+.big-phone, .inh-tel { font-size: clamp(min(2rem, 9vw), 4vw, 3rem); display: inline-flex; align-items: center; min-height: 2.75rem; }
+.mobile-bar-btn { font-size: min(0.9rem, 3.9vw); padding-inline: 0.25rem; overflow: hidden; }
+.mobile-bar-btn .icon { width: min(1.15rem, 5vw); height: min(1.15rem, 5vw); }
+.held-inner, .anfrage-box, .anfrage-fieldset, .anfrage-field, .vn, .auftrag > *, .contact-grid > *, .faq-layout > *, .svc-detail > *, .wege-col { min-width: 0; }
+.footer-list a, .faq-toc a { overflow-wrap: anywhere; min-width: 0; }
+.faq-toc a, .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Ohne Skript: Menü offen, kein toter Knopf */
+@media (scripting: none) and (max-width: 1000px) {
+  .nav-toggle { display: none; }
+  .mobile-nav[hidden] { display: block; }
+}
+main :is(figure, details, li, h3, p, .pt-text, .faq-group) { min-width: 0; overflow-wrap: break-word; }

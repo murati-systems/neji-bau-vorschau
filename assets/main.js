@@ -165,6 +165,9 @@
       updateAnfrage();
     };
     window.addEventListener("hashchange", pruefeSprung);
+    document.addEventListener("click", function (e) {
+      if (e.target.closest('a[href$="#rueckruf"]')) setTimeout(pruefeSprung);
+    });
     pruefeSprung();
   }
 
@@ -200,8 +203,10 @@
         figur.prepend(bild);
       });
       stand.textContent = aktuell + 1 + " von " + grossLinks.length;
+      var amRand = document.activeElement;
       dialog.querySelector('[data-schritt="-1"]').disabled = aktuell === 0;
       dialog.querySelector('[data-schritt="1"]').disabled = aktuell === grossLinks.length - 1;
+      if (amRand && amRand.disabled) bahn.focus();
     };
     var springe = function (nr, sanft) {
       zeige(nr);
@@ -211,7 +216,7 @@
     var warten;
     bahn.addEventListener("scroll", function () {
       clearTimeout(warten);
-      warten = setTimeout(function () { zeige(Math.round(bahn.scrollLeft / bahn.clientWidth)); }, 80);
+      warten = setTimeout(function () { if (dialog.open) zeige(Math.round(bahn.scrollLeft / bahn.clientWidth)); }, 80);
     }, { passive: true });
     grossLinks.forEach(function (link, nr) {
       link.addEventListener("click", function (e) {
@@ -245,7 +250,12 @@
     regler.max = 100;
     regler.value = 50;
     regler.setAttribute("aria-label", "Anteil des Vorher-Bildes");
-    regler.addEventListener("input", function () { vn.style.setProperty("--teil", regler.value + "%"); });
+    var stelle = function () {
+      vn.style.setProperty("--teil", regler.value + "%");
+      regler.setAttribute("aria-valuetext", regler.value + " Prozent vorher");
+    };
+    regler.addEventListener("input", stelle);
+    stelle();
     vn.append(regler);
     vn.classList.add("ist-regler");
   });
