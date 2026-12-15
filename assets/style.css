@@ -145,7 +145,7 @@ h1, h2 { font-weight: 800; }
   border-radius: var(--radius);
 }
 
-:is(.site-header, .held, .wand, .band, .site-footer, .mobile-bar, .on-dark, .page-hero) :focus-visible {
+:is(.site-header, .wand, .band, .site-footer, .mobile-bar, .on-dark, .page-hero) :focus-visible {
   outline-color: var(--focus);
 }
 
@@ -154,6 +154,11 @@ h1, h2 { font-weight: 800; }
 .vergleich button { min-height: 2.75rem; min-width: 2.75rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
 .vergleich button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
 .vergleich-farben { display: inline-flex; align-items: center; gap: 0.35rem; }
+@media (max-width: 620px) {
+  .vergleich { gap: 0.3rem 0.6rem; padding: 0.3rem 0.5rem; font-size: 0.8rem; }
+  .vergleich a, .vergleich button { min-height: 2.25rem; border-width: 1px; }
+  .vergleich button { min-width: 2.25rem; }
+}
 .vergleich a[aria-current] { background: var(--ink); color: var(--card); }
 .platzhalter {
   border: 2px dashed color-mix(in srgb, currentColor 55%, transparent);
@@ -224,11 +229,11 @@ h1, h2 { font-weight: 800; }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--deep-ink); }
 
-:is(.held, .band, .mobile-nav, .on-dark, .page-hero) .btn-ghost {
+:is(.band, .mobile-nav, .on-dark, .page-hero) .btn-ghost {
   color: var(--deep-ink);
   border-color: color-mix(in srgb, var(--deep-ink) 75%, transparent);
 }
-:is(.held, .band, .mobile-nav, .on-dark, .page-hero) .btn-ghost:hover {
+:is(.band, .mobile-nav, .on-dark, .page-hero) .btn-ghost:hover {
   background: var(--deep-ink);
   color: var(--deep);
   border-color: var(--deep-ink);
@@ -434,56 +439,24 @@ h1, h2 { font-weight: 800; }
 /* ============================================================
    Startseite: 1. Einstieg (Skizze A)
    ============================================================ */
-.held {
-  position: relative;
-  display: grid;
-  min-height: min(720px, 82svh);
-  background: var(--deep);
-  color: var(--deep-ink);
-  isolation: isolate;
-  overflow: hidden;
-}
-.held img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% 50%;
-  z-index: -2;
-}
-.held::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    to top,
-    var(--deep) 8%,
-    color-mix(in srgb, var(--deep) 86%, transparent) 48%,
-    color-mix(in srgb, var(--deep) 42%, transparent) 74%,
-    transparent 94%
-  );
-}
-.held-inner {
-  align-self: end;
-  padding-block: clamp(7rem, 16vh, 11rem) clamp(2.25rem, 5vh, 3.25rem);
-}
-.held h1 {
-  font-size: clamp(2.9rem, 7vw, 6rem);
-  max-width: 13ch;
-}
-.held-lead {
-  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-  max-width: 46ch;
-  margin: 1.1rem 0 1.6rem;
-  color: color-mix(in srgb, var(--deep-ink) 92%, transparent);
-}
-.held-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
+.held { display: grid; background: var(--paper); color: var(--ink); overflow: hidden; }
+.held-bild { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: var(--line); }
+.held-bild picture, .held-bild img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.held-bild img { object-fit: cover; object-position: 50% 62%; }
+.held-inner { padding-block: 1.75rem 2.5rem; }
+.held h1 { max-width: 13ch; }
+.held-lead { max-width: 40ch; margin: 1rem 0 1.5rem; color: var(--steel); font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
+.held-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* Bild 1: Der Rohbau wird zur fertigen Wand, sobald das zweite Bild geladen ist */
+.held-fertig { clip-path: inset(0 0 0 100%); }
+/* 46 % ist die Plattenkante im Bild: links bleibt das Ständerwerk stehen */
+.held-fertig.ist-da { clip-path: inset(0 0 0 46%); animation: wand-schliessen 2s cubic-bezier(0.6, 0, 0.2, 1) 0.8s backwards; }
+@keyframes wand-schliessen { from { clip-path: inset(0 0 0 100%); } }
+@media (prefers-reduced-motion: reduce) { .held-fertig.ist-da { animation: none; } }
+:root[data-bild="2"] .held-fertig { clip-path: none; animation: none; }
+.held-schnitt, :root[data-bild="3"] .held-fertig { display: none; }
+:root[data-bild="3"] .held-schnitt { display: block; }
+.held-schnitt img { object-position: 50% 18%; }
 
 /* ============================================================
    Startseite: 2. Was in Ihrer Wand steckt (Skizze A)
@@ -1552,7 +1525,6 @@ h1, h2 { font-weight: 800; }
 }
 
 /* Fotos bleiben farbecht: neutraler Schatten statt grünem Schleier */
-.held { --deep: var(--foto-dunkel); }
 .anfrage-actions .btn-ink { background: transparent; border-color: var(--ink); color: var(--ink); }
 .anfrage-actions .btn-ink:hover { background: var(--ink); color: var(--auf-farbe); }
 .page-hero { background: var(--paper); padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem); min-height: 0; }
@@ -1571,9 +1543,10 @@ h1, h2 { font-weight: 800; }
 
 /* Leistungen als Kacheln */
 .leistung-kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-.leistung-kacheln a { display: grid; align-content: space-between; gap: 1rem; height: 100%; min-height: 7.75rem; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; transition: border-color 0.2s var(--ease); }
+.leistung-kacheln a { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600; line-height: 1.25; transition: border-color 0.2s var(--ease); }
 .leistung-kacheln a:hover { border-color: var(--accent); }
-.leistung-kacheln .icon { width: 1.75rem; height: 1.75rem; color: var(--akzent-text); }
+.leistung-kacheln img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.leistung-kacheln span { padding: 0.7rem 0.75rem 0.85rem; font-size: clamp(0.85rem, 4vw, 1rem); }
 
 /* Fotos mit Beschriftung */
 .foto { margin: 0; }
@@ -1668,7 +1641,8 @@ h1, h2 { font-weight: 800; }
 }
 @media (min-width: 621px) {
   .leistung-kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .leistung-kacheln a { padding: 1.5rem; min-height: 9.5rem; font-size: 1.15rem; }
+  .leistung-kacheln a { font-size: 1.15rem; }
+  .leistung-kacheln span { padding: 1rem 1.25rem 1.2rem; font-size: 1.15rem; }
   .arbeiten-fotos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .arbeiten-fotos .foto img { aspect-ratio: 4 / 5; }
   .arbeiten-wege .btn { flex: none; }
@@ -1689,7 +1663,7 @@ h1, h2 { font-weight: 800; }
 /* Ruhiges Einblenden, nur wo der Browser es ohne Skript kann */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .foto img, .leistung-kacheln .icon { animation: auftauchen linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .foto img { animation: auftauchen linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   }
 }
 @keyframes auftauchen { from { opacity: 0.15; scale: 0.96; } }
@@ -1742,12 +1716,6 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
   .mobile-bar { grid-template-columns: auto auto 1fr auto; gap: 0.6rem; }
   :root[data-leiste="zu"] .site-footer { padding-bottom: 0; }
 }
-/* Der Knopf im Titelbild steht über der schwebenden Leiste */
-@media (max-width: 1000px) {
-  .held { min-height: calc(100svh - var(--header-h) - var(--vorschau-h, 0px)); }
-  .held-inner { padding-bottom: 5.5rem; }
-  body:has(.vergleich) { --vorschau-h: 108px; }
-}
 
 /* ---------- Klick-Anfrage ---------- */
 .anfrage-box { align-content: start; }
@@ -1783,3 +1751,9 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 }
 @media (min-width: 900px) { .klick-bild { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 :root[data-schrift="3"] body { font-size: calc(var(--text-faktor) * 1.05rem); }
+@media (min-width: 1001px) {
+  .held { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(760px, calc(100svh - var(--header-h))); }
+  .held-bild { order: 2; aspect-ratio: auto; }
+  .held-inner { align-self: center; width: 100%; max-width: none; padding-left: max(var(--gutter), calc((100vw - var(--shell-max)) / 2 + var(--gutter))); padding-right: 2.5rem; }
+  .held h1 { font-size: calc(var(--display-faktor) * clamp(3rem, 4.9vw, 5rem)); }
+}

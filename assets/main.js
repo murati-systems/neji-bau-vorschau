@@ -1,6 +1,14 @@
 (function () {
   "use strict";
 
+  // Titelbild: erst aufziehen, wenn die fertige Wand geladen ist
+  var fertig = document.querySelector(".held-fertig img");
+  if (fertig) {
+    var aufziehen = function () { fertig.parentNode.classList.add("ist-da"); };
+    if (fertig.complete && fertig.naturalWidth) aufziehen();
+    else fertig.addEventListener("load", aufziehen);
+  }
+
   // Über dem Anfrageformular würde die Leiste Antworten verdecken
   var anfrageTeil = document.getElementById("anfrage");
   if (anfrageTeil && window.IntersectionObserver) {

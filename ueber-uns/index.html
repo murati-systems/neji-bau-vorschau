@@ -28,7 +28,7 @@
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/neji-bau-vorschau/assets/apple-touch-icon.png">
   
-  <script>try { document.documentElement.dataset.farbe = localStorage.getItem("farbe") || "1"; document.documentElement.dataset.schrift = localStorage.getItem("schrift") || "1"; } catch (e) {}</script>
+  <script>try { document.documentElement.dataset.farbe = localStorage.getItem("farbe") || "1"; document.documentElement.dataset.schrift = localStorage.getItem("schrift") || "1"; document.documentElement.dataset.bild = localStorage.getItem("bild") || "1"; } catch (e) {}</script>
   
 </head>
 <body class="page-ueber-uns">
@@ -45,6 +45,10 @@
     
     <span class="vergleich-farben" role="group" aria-label="Schrift wählen">Schrift
       <button type="button" data-wahl="schrift" value="1" aria-label="Schrift 1" aria-pressed="true">1</button><button type="button" data-wahl="schrift" value="2" aria-label="Schrift 2" aria-pressed="false">2</button><button type="button" data-wahl="schrift" value="3" aria-label="Schrift 3" aria-pressed="false">3</button>
+    </span>
+    
+    <span class="vergleich-farben" role="group" aria-label="Bild wählen">Bild
+      <button type="button" data-wahl="bild" value="1" aria-label="Bild 1" aria-pressed="true">1</button><button type="button" data-wahl="bild" value="2" aria-label="Bild 2" aria-pressed="false">2</button><button type="button" data-wahl="bild" value="3" aria-label="Bild 3" aria-pressed="false">3</button>
     </span>
     
   </aside>
