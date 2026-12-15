@@ -768,23 +768,6 @@ h1, h2 { font-weight: 800; }
   display: grid;
   gap: 1.5rem;
 }
-.anfrage-fieldset {
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-.anfrage-fieldset legend {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.15rem;
-  padding: 0 0 0.75rem;
-}
-
-.anfrage-fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
 .anfrage-field {
   display: grid;
   gap: 0.4rem;
@@ -1482,7 +1465,6 @@ h1, h2 { font-weight: 800; }
   .wege-grid,
   .city-grid,
   .faq-layout { grid-template-columns: 1fr; }
-  .anfrage-fields { grid-template-columns: 1fr; }
   .project-gallery { columns: 2; }
   .faq-toc { position: static; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .faq-toc a { background: var(--paper-dim); padding: 0.5rem 0.85rem; font-size: 0.92rem; }
@@ -1660,17 +1642,7 @@ h1, h2 { font-weight: 800; }
 /* Anfrage: eine Auswahl für Angebot und Rückruf */
 .anfrage-box { gap: 1.35rem; }
 .anfrage-box [hidden] { display: none; }
-.wahl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.wahl label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.5rem 0.9rem; border: 1px solid var(--steel); border-radius: var(--radius); background: var(--card); font-weight: 600; cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
-.wahl label:hover { border-color: var(--accent); }
-.wahl input { position: absolute; opacity: 0; pointer-events: none; }
-.wahl label:has(:checked) { border-color: var(--accent); background: var(--accent); color: var(--auf-farbe); }
-.wahl label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-.wahl-art label { flex: 1; }
-.anfrage-fields { grid-template-columns: 1fr 1fr; }
-.anfrage-ort { grid-column: 1 / -1; }
 .anfrage-field input { border-width: 1px; }
-.anfrage-zeit { display: grid; gap: 1rem; }
 .anfrage-erg { background: var(--paper); border: 0; }
 .anfrage-intro .inh-tel { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
@@ -1720,7 +1692,7 @@ h1, h2 { font-weight: 800; }
 }
 @keyframes auftauchen { from { opacity: 0.15; scale: 0.96; } }
 @media (prefers-reduced-motion: reduce) {
-  .wand-btn, .leistung-kacheln a, .wahl label { transition: none; transform: none; }
+  .wand-btn, .leistung-kacheln a, .klick-wahl button { transition: none; transform: none; }
 }
 .gross-bahn figure:not(:has(img)) { grid-template-rows: 1fr; align-items: end; }
 .arbeiten-wege .btn { padding-inline: 0.75rem; white-space: nowrap; }
@@ -1734,7 +1706,7 @@ h1, h2, h3, .big-phone, .inh-tel { overflow-wrap: break-word; hyphens: auto; }
 .big-phone, .inh-tel { font-size: clamp(min(2rem, 9vw), 4vw, 3rem); display: inline-flex; align-items: center; min-height: 2.75rem; }
 .mobile-bar-btn { font-size: min(0.9rem, 3.9vw); padding-inline: 0.25rem; overflow: hidden; }
 .mobile-bar-btn .icon { width: min(1.15rem, 5vw); height: min(1.15rem, 5vw); }
-.held-inner, .anfrage-box, .anfrage-fieldset, .anfrage-field, .vn, .auftrag > *, .contact-grid > *, .faq-layout > *, .svc-detail > *, .wege-col { min-width: 0; }
+.held-inner, .anfrage-box, .anfrage-field, .vn, .auftrag > *, .contact-grid > *, .faq-layout > *, .svc-detail > *, .wege-col { min-width: 0; }
 .footer-list a, .faq-toc a { overflow-wrap: anywhere; min-width: 0; }
 .faq-toc a, .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
@@ -1772,3 +1744,37 @@ h1, h2 { letter-spacing: var(--display-enge); font-weight: 700; }
   .held-inner { padding-bottom: 5.5rem; }
   body:has(.vergleich) { --vorschau-h: 108px; }
 }
+
+/* ---------- Klick-Anfrage ---------- */
+.anfrage-box { align-content: start; }
+.klick-kopf { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1rem; row-gap: 0.5rem; min-height: 3.75rem; align-content: end; }
+.klick-zurueck, .klick-nebenweg { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.klick-stand { grid-column: 2; justify-self: end; color: var(--steel); font-size: 0.95rem; }
+.klick-balken { grid-column: 1 / -1; width: 100%; height: 4px; border: 0; border-radius: 2px; overflow: hidden; appearance: none; background: var(--line); }
+.klick-balken::-webkit-progress-bar { background: var(--line); }
+.klick-balken::-webkit-progress-value { background: var(--akzent); }
+.klick-balken::-moz-progress-bar { background: var(--akzent); }
+.klick-schritt { display: grid; gap: 1.1rem; align-content: start; min-height: 25rem; }
+.klick-schritt h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); outline: 0; }
+.klick-wahl { display: grid; gap: 0.6rem; }
+.klick-wahl button { display: flex; align-items: center; gap: 0.75rem; min-height: 60px; padding: 0.6rem 1rem; border: 1px solid var(--steel); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 1.05rem; font-weight: 600; text-align: left; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.klick-wahl button:hover { border-color: var(--accent); background: var(--paper); }
+.klick-wahl button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--auf-farbe); }
+.klick-wahl small { display: block; font-size: 0.9rem; font-weight: 400; }
+.klick-wahl .icon { flex: none; width: 1.75rem; height: 1.75rem; }
+.klick-bild { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.klick-bild button { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 104px; padding: 0.9rem 1rem; }
+.klick-bild button:not([aria-pressed="true"]) .icon { color: var(--akzent-text); }
+.klick-kurz { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.klick-kurz button { flex: 1 0 auto; justify-content: center; min-height: 48px; padding: 0.4rem 0.85rem; font-size: 1rem; }
+.klick-titel { margin-bottom: 0.4rem; font-weight: 600; }
+.klick-nebenweg { justify-self: start; }
+.klick-hilfe summary { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.klick-rueckruf { display: grid; gap: 1.1rem; }
+.klick-schritt[hidden], .klick-gruppe[hidden], .klick-rueckruf[hidden], .klick-zurueck[hidden] { display: none; }
+.klick-ende .btn-nach { order: 2; }
+@media (scripting: none) {
+  .klick-kopf, .klick-schritt:not(.klick-ende) { display: none; }
+  .klick-ende[hidden] { display: grid; min-height: 0; }
+}
+@media (min-width: 900px) { .klick-bild { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
