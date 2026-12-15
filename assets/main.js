@@ -1,6 +1,14 @@
 (function () {
   "use strict";
 
+  // Über dem Anfrageformular würde die Leiste Antworten verdecken
+  var anfrageTeil = document.getElementById("anfrage");
+  if (anfrageTeil && window.IntersectionObserver) {
+    new IntersectionObserver(function (e) {
+      document.getElementById("leiste").classList.toggle("ist-weg", e[0].isIntersecting);
+    }, { rootMargin: "0px 0px -35% 0px" }).observe(anfrageTeil);
+  }
+
   // Feste Leiste auf dem Handy: geschlossen bleibt sie für diesen Besuch zu
   var leisteZu = document.querySelector(".mobile-bar-zu");
   if (leisteZu) {
