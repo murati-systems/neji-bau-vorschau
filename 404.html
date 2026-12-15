@@ -22,14 +22,14 @@
 
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/barlow-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/barlow-normal-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/neji-bau-vorschau/assets/fonts/barlow-semi-condensed-normal-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/neji-bau-vorschau/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/neji-bau-vorschau/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/neji-bau-vorschau/assets/style.css">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/neji-bau-vorschau/assets/apple-touch-icon.png">
   
-  <script>try { document.documentElement.dataset.farbe = localStorage.getItem("farbe") || "1"; } catch (e) {}</script>
+  <script>try { document.documentElement.dataset.farbe = localStorage.getItem("farbe") || "1"; document.documentElement.dataset.schrift = localStorage.getItem("schrift") || "1"; } catch (e) {}</script>
   
 </head>
 <body class="">
@@ -40,16 +40,24 @@
   <aside class="vergleich" aria-label="Vorschau">
     <a href="https://neji-bau.de/" target="_blank" rel="noopener">Heute live</a>
     <a href="/neji-bau-vorschau/" aria-current="true">Neu</a>
+    
     <span class="vergleich-farben" role="group" aria-label="Farbe wählen">Farbe
-      <button type="button" data-farbe-btn="1" aria-label="Farbe 1" aria-pressed="true">1</button><button type="button" data-farbe-btn="2" aria-label="Farbe 2" aria-pressed="false">2</button><button type="button" data-farbe-btn="3" aria-label="Farbe 3" aria-pressed="false">3</button>
+      <button type="button" data-wahl="farbe" value="1" aria-label="Farbe 1" aria-pressed="true">1</button><button type="button" data-wahl="farbe" value="2" aria-label="Farbe 2" aria-pressed="false">2</button><button type="button" data-wahl="farbe" value="3" aria-label="Farbe 3" aria-pressed="false">3</button>
     </span>
+    
+    <span class="vergleich-farben" role="group" aria-label="Schrift wählen">Schrift
+      <button type="button" data-wahl="schrift" value="1" aria-label="Schrift 1" aria-pressed="true">1</button><button type="button" data-wahl="schrift" value="2" aria-label="Schrift 2" aria-pressed="false">2</button>
+    </span>
+    
   </aside>
   
 
   <header class="site-header" id="siteHeader" data-header>
     <div class="shell header-inner">
       <a href="/neji-bau-vorschau/" class="header-logo" aria-label="Neji Bau, Trockenbau und Innenausbau, zur Startseite">
-        <img src="/neji-bau-vorschau/assets/logo/neji-bau-logo-kopf-farbe.svg" alt="Neji Bau, Trockenbau und Innenausbau" width="1086" height="200">
+        <img class="logo-marke" src="/neji-bau-vorschau/assets/logo/neji-bau-marke.svg" alt="" width="200" height="200">
+        <img class="logo-name" src="/neji-bau-vorschau/assets/logo/neji-bau-name.svg" alt="" width="866" height="118">
+        <span class="logo-zeile">Trockenbau · Innenausbau</span>
       </a>
       <nav class="primary-nav" aria-label="Hauptnavigation">
         <ul>
@@ -219,7 +227,7 @@
     </div>
   </footer>
 
-  <div class="mobile-bar" aria-label="Schnellkontakt">
+  <div class="mobile-bar" id="leiste" role="group" aria-label="Schnellkontakt">
     <a href="tel:+4917623939474" class="mobile-bar-btn mobile-bar-call">
       <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Anrufen</span>
     </a>
@@ -229,16 +237,17 @@
     <a href="/neji-bau-vorschau/kontakt/#anfrage" class="mobile-bar-btn mobile-bar-anfrage">
       <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Anfrage</span>
     </a>
+    <button type="button" class="mobile-bar-zu" aria-label="Leiste ausblenden" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 
   
   <script>
     (function () {
-      var root = document.documentElement, btns = document.querySelectorAll("[data-farbe-btn]");
-      var zeige = function () { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.farbeBtn === (root.dataset.farbe || "1"))); }); };
+      var root = document.documentElement, btns = document.querySelectorAll("[data-wahl]");
+      var zeige = function () { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.value === (root.dataset[b.dataset.wahl] || "1"))); }); };
       btns.forEach(function (b) { b.addEventListener("click", function () {
-        root.dataset.farbe = b.dataset.farbeBtn;
-        try { localStorage.setItem("farbe", b.dataset.farbeBtn); } catch (e) {}
+        root.dataset[b.dataset.wahl] = b.value;
+        try { localStorage.setItem(b.dataset.wahl, b.value); } catch (e) {}
         zeige();
       }); });
       zeige();

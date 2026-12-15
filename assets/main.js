@@ -1,6 +1,19 @@
 (function () {
   "use strict";
 
+  // Feste Leiste auf dem Handy: geschlossen bleibt sie für diesen Besuch zu
+  var leisteZu = document.querySelector(".mobile-bar-zu");
+  if (leisteZu) {
+    var zu = function () { document.documentElement.dataset.leiste = "zu"; };
+    try { if (sessionStorage.getItem("leiste") === "zu") zu(); } catch (e) {}
+    leisteZu.hidden = false;
+    leisteZu.addEventListener("click", function () {
+      zu();
+      try { sessionStorage.setItem("leiste", "zu"); } catch (e) {}
+    });
+  }
+
+
 
   /* -------- Mobile nav toggle -------- */
   var toggle = document.getElementById("navToggle");
