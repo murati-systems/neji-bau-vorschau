@@ -1637,3 +1637,4 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 .section .shell > * { min-width: 0; }
 .cta-inline-row .btn, .btn-ghost { max-width: 100%; white-space: normal; }
 .bild-hinweis { margin-top: 1rem; color: var(--steel); font-size: 0.95rem; }
+.foto figcaption, .vn figcaption { hyphens: auto; }

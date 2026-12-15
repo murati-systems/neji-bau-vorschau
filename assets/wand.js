@@ -111,8 +111,8 @@ const TEIL_EBENEN = [
     src: "layer-5-fertig",
     mode: "wipeLeft",
     imgClip: "none",
-    start: 0.73,
-    end: 0.91,
+    start: 0.69,
+    end: 0.89,
     z1: 42,
   },
 ];

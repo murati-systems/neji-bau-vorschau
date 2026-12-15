@@ -31,7 +31,7 @@
   margin: 0 auto;
   padding: 16px 12px 84px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   align-content: center;
 }
@@ -56,7 +56,7 @@
 .wand-buehne {
   order: 2;
   position: relative;
-  width: min(370px, calc(100vw - 20px), max(200px, calc((100svh - var(--header-h) - 300px) * 0.75)));
+  width: min(370px, 100%, max(200px, calc((100svh - var(--header-h) - 300px) * 0.75)));
   margin: 0 auto;
   aspect-ratio: 3 / 4;
   perspective: 1400px;
