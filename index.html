@@ -23,7 +23,7 @@
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/neji-bau-vorschau/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/neji-bau-vorschau/assets/fonts/fonts.css?v=7bbc92c1">
-  <link rel="stylesheet" href="/neji-bau-vorschau/assets/style.css?v=7d5655b8">
+  <link rel="stylesheet" href="/neji-bau-vorschau/assets/style.css?v=f9d20020">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/neji-bau-vorschau/assets/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/neji-bau-vorschau/assets/apple-touch-icon.png">
@@ -134,26 +134,38 @@
 
   <main id="main">
     
-<!-- 1. EINSTIEG: KI-Bilder, im Impressum so benannt -->
-<section class="held" aria-labelledby="hero-title">
-  <div class="held-bild">
+
+
+<!-- 1. EINSTIEG: KI-Bilder, im Impressum so benannt. Die Bauzeichnung ist aus demselben Bild gerechnet. -->
+
+<section class="kopf" aria-labelledby="hero-title">
+  <div class="kopf-buehne">
     
-    <picture>
-      <source type="image/avif" srcset="/neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-480.avif 480w, /neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-864.avif 864w" sizes="(max-width: 1000px) 100vw, 50vw">
-      <img src="/neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-864.webp" srcset="/neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-480.webp 480w, /neji-bau-vorschau/assets/bilder/titel-2-hoch-43834fa3-864.webp 864w" sizes="(max-width: 1000px) 100vw, 50vw" alt="Neue Trennwand im Bau: links offenes Metallständerwerk, rechts beplankt und verspachtelt" width="864" height="1152" fetchpriority="high" decoding="async">
-    </picture>
+
+<picture class="kopf-bild ">
+  <source media="(max-width: 999px)" type="image/webp" srcset="/neji-bau-vorschau/assets/bilder/raum-hoch-r2-480.webp 480w, /neji-bau-vorschau/assets/bilder/raum-hoch-r2-756.webp 756w" sizes="100vw">
+  <img src="/neji-bau-vorschau/assets/bilder/raum-quer-r2-1440.webp" alt="Ein Raum im Ausbau: links offenes Metallständerwerk, daneben Gipsplatten mit Spachtelung, davor Eichenboden" width="1440" height="810" fetchpriority="high" decoding="async">
+</picture>
+
+    
+
+<picture class="kopf-bild kopf-plan">
+  <source media="(max-width: 999px)" type="image/webp" srcset="/neji-bau-vorschau/assets/bilder/plan-hoch-r2-480.webp 480w, /neji-bau-vorschau/assets/bilder/plan-hoch-r2-756.webp 756w" sizes="100vw">
+  <img src="/neji-bau-vorschau/assets/bilder/plan-quer-r2-1440.webp" alt="" width="1440" height="810" decoding="async">
+</picture>
+
   </div>
-  <div class="shell held-inner">
-    <h1 id="hero-title">Gerade Wände sind kein Zufall.</h1>
-    <p class="held-lead">Trockenbau, Decken und Spachtelarbeiten in Düsseldorf. Sie sprechen direkt mit dem Inhaber.</p>
-    <div class="held-actions">
+  <div class="shell kopf-text">
+    <div class="kopf-oben">
+      <h1 id="hero-title">Vom Plan zum fertigen Raum.</h1>
+      <p>Trockenbau, Decken und Böden in Düsseldorf.</p>
+    </div>
+    <div class="kopf-wege">
       <a href="#anfrage" class="btn btn-anfrage">Anfrage zusammenstellen</a>
       <a href="#arbeiten" class="held-arbeiten">Arbeiten ansehen</a>
     </div>
   </div>
 </section>
-
-
 
 <!-- 2. LEISTUNGEN -->
 <section class="section" id="leistungen" aria-labelledby="svc-heading">
@@ -696,7 +708,6 @@ Fotos schicke ich gleich mit.</div>
     <a href="/neji-bau-vorschau/fuer-architekten/" class="btn btn-ghost">Zur Seite für Architekten</a>
   </div>
 </section>
-
 
   </main>
 

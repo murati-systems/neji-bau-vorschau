@@ -418,14 +418,6 @@ h1, h2 { font-weight: 800; }
 /* ============================================================
    Startseite: 1. Einstieg (Skizze A)
    ============================================================ */
-.held { display: grid; background: var(--paper); color: var(--ink); overflow: hidden; }
-.held-bild { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: var(--line); }
-.held-bild picture, .held-bild img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.held-bild img { object-fit: cover; object-position: 50% 62%; }
-.held-inner { padding-block: 1.75rem 2.5rem; }
-.held h1 { max-width: 13ch; }
-.held-lead { max-width: 40ch; margin: 1rem 0 1.5rem; color: var(--steel); font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
-.held-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* ============================================================
    Services grid (Startseite & Unterseiten)
@@ -1321,7 +1313,6 @@ h1, h2 { font-weight: 800; }
   .project-gallery { columns: 2; column-gap: 0.75rem; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .footer-bottom { flex-direction: column; }
-  .held-actions .btn { width: 100%; }
 }
 
 /* ============================================================
@@ -1516,13 +1507,12 @@ h1, h2 { font-weight: 800; }
 /* Große Schrift: umbrechen statt abschneiden */
 .btn { max-width: 100%; min-width: 0; white-space: normal; text-align: center; }
 h1, h2, h3, .big-phone, .inh-tel { overflow-wrap: break-word; hyphens: auto; }
-.held h1 { font-size: calc(var(--display-faktor) * clamp(min(2.9rem, 11.4vw), 6.4vw, 5.6rem)); }
 .page-hero h1 { font-size: calc(var(--display-faktor) * clamp(min(2.3rem, 10vw), 5vw, 4rem)); }
 .h-section { font-size: calc(var(--display-faktor) * clamp(min(2rem, 9vw), 4.2vw, 3.3rem)); }
 .big-phone, .inh-tel { font-size: clamp(min(2rem, 9vw), 4vw, 3rem); display: inline-flex; align-items: center; min-height: 2.75rem; }
 .mobile-bar-btn { font-size: min(0.9rem, 3.9vw); padding-inline: 0.25rem; overflow: hidden; }
 .mobile-bar-btn .icon { width: 1.4rem; height: 1.4rem; }
-.held-inner, .anfrage-box, .anfrage-field, .vn, .auftrag > *, .contact-grid > *, .faq-layout > *, .svc-detail > *, .wege-col { min-width: 0; }
+.anfrage-box, .anfrage-field, .vn, .auftrag > *, .contact-grid > *, .faq-layout > *, .svc-detail > *, .wege-col { min-width: 0; }
 .footer-list a, .faq-toc a { overflow-wrap: anywhere; min-width: 0; }
 .faq-toc a, .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
@@ -1594,10 +1584,6 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 .skript-fehlt .klick-ende[hidden] { display: grid; min-height: 0; }
 @media (min-width: 900px) { .klick-bild { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1001px) {
-  .held { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(760px, calc(100svh - var(--header-h))); }
-  .held-bild { order: 2; aspect-ratio: auto; }
-  .held-inner { align-self: center; width: 100%; max-width: none; padding-left: max(var(--gutter), calc((100vw - var(--shell-max)) / 2 + var(--gutter))); padding-right: 2.5rem; }
-  .held h1 { font-size: calc(var(--display-faktor) * clamp(3rem, 4.9vw, 5rem)); }
 }
 /* Ohne Skript steht das Menü offen im Kopf und darf nicht mitlaufen */
 @media (scripting: none) { .site-header { position: static; } }
@@ -1609,3 +1595,31 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 .cta-inline-row .btn, .btn-ghost { max-width: 100%; white-space: normal; }
 .bild-hinweis { margin-top: 1rem; color: var(--steel); font-size: 0.95rem; }
 .foto figcaption, .vn figcaption { hyphens: auto; }
+
+/* ---------- Erster Bildschirm: die Bauzeichnung wird zum fertigen Raum ---------- */
+/* Überschrift oben, Hauptknopf in der Mitte; Überschrift in vw, damit sie auf der ruhigen Fläche bleibt. Höhen wachsen bei großer Schrift mit. */
+.kopf { --kopf-h: 61px; --hoehe: max(560px, min(100vh, 920px)); position: relative; isolation: isolate; overflow: hidden; min-height: calc(var(--hoehe) - var(--kopf-h)); }
+@supports (height: 100svh) { .kopf { --hoehe: clamp(560px, 100svh, 920px); } }
+.kopf-buehne { position: absolute; inset: 0; z-index: -1; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.kopf-bild { position: absolute; inset: 0; display: block; }
+.kopf-bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; -webkit-mask: linear-gradient(transparent 46%, #000 74%); mask: linear-gradient(transparent 46%, #000 74%); }
+.kopf-plan img { -webkit-mask: linear-gradient(rgba(0, 0, 0, 0.3) 40%, #000 56%, transparent 78%); mask: linear-gradient(rgba(0, 0, 0, 0.3) 40%, #000 56%, transparent 78%); }
+.kopf-text { width: 100%; min-width: 0; }
+.kopf-oben { display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--hoehe) * 0.5 - var(--kopf-h) - 18px); padding-block: 0.5rem 1rem; }
+.kopf h1 { margin: 0; max-width: 11ch; font-size: min(12.4vw, 3.6rem); line-height: 1.02; }
+.kopf-oben p { margin: 0.7rem 0 0; max-width: 28ch; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.4; font-weight: 600; }
+.kopf-wege { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-bottom: 6rem; }
+.kopf-wege .btn { width: 100%; max-width: 26rem; min-height: 56px; }
+.kopf .held-arbeiten { background: var(--paper); border-radius: var(--radius); }
+.page-start .site-header { border-bottom-color: transparent; }
+@media (min-width: 1000px) {
+  .kopf { --kopf-h: 81px; --hoehe: clamp(640px, 100vh, 980px); display: flex; align-items: center; }
+  .kopf-oben { min-height: 0; padding-block: 2rem; }
+  .kopf h1 { font-size: min(5.6vw, 5.6rem); }
+  .kopf-oben p { max-width: min(30ch, 38vw); margin-top: 1.2rem; font-size: 1.25rem; }
+  .kopf-wege { padding-bottom: 2rem; }
+  .kopf-wege .btn { width: auto; padding-inline: 2rem; }
+  .kopf-bild img { object-position: 50% 60%; -webkit-mask: linear-gradient(90deg, transparent 40%, #000 66%); mask: linear-gradient(90deg, transparent 40%, #000 66%); }
+  .kopf-plan img { -webkit-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 34%, #000 48%, transparent 68%); mask: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 34%, #000 48%, transparent 68%); }
+}
+@media (max-height: 480px) and (max-width: 999px) { .kopf-oben { min-height: 0; } }
