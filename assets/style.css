@@ -4,28 +4,27 @@
    ============================================================ */
 
 :root {
-  --paper: #F3F5F2;
-  --paper-dim: #DCE7DD;
-  --ink: #17231C;
-  --ink-soft: #2B3830;
+  --paper: #F5F3EE;
+  --paper-dim: #FFFFFF;
+  --ink: #1F2421;
+  --ink-soft: #3A403C;
   --accent: #1A5030;
-  --deep: #12301F;
-  --deep-ink: #F1F4EC;
-  --steel: #3B4340;
-  --line: #9DA9A0;
+  --deep: #1A5030;
+  --deep-ink: #FFFFFF;
+  --steel: #4C524E;
+  --line: #CFCABF;
   --card: #FFFFFF;
-  --whatsapp: #0E743C;
+  --whatsapp: #1A5030;
   --wa: var(--whatsapp);
-  --wa-hover: #0A5F31;
-  --focus: #F2C230;
-  --sonne: var(--focus);
-  --sonne-hell: #FFD964;
-  --wolle: #C9A53F;
-  --wolle-hell: #D8B650;
-  --wolle-tief: #BD9833;
+  --wa-hover: #123B23;
+  --akzent: #9E4A32;
+  --auf-farbe: #FFFFFF;
+  --focus: #FFFFFF;
+  --wolle: #D3C7AE;
+  --wolle-hell: #DED4BF;
+  --wolle-tief: #C6B898;
   --karton: #BBB7AA;
   --fuge: #8F8B7F;
-  --ziegel: #963A20;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --radius: 4px;
 
@@ -38,6 +37,10 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 80px;
 }
+
+/* Farbauswahl der Vorschau, Farbe 1 ist der Standard */
+:root[data-farbe="2"] { --akzent: #765C48; --paper: #F2F0EC; }
+:root[data-farbe="3"] { --akzent: #8C6318; --paper: #F8F4EA; }
 
 *,
 *::before,
@@ -80,7 +83,7 @@ h1, h2, h3, h4 {
 
 h1, h2 { font-weight: 800; }
 
-::selection { background: var(--focus); color: var(--ink); }
+::selection { background: var(--accent); color: var(--auf-farbe); }
 
 /* ---------- utilities ---------- */
 .shell {
@@ -123,12 +126,15 @@ h1, h2 { font-weight: 800; }
   border-radius: var(--radius);
 }
 
-:is(.site-header, .held, .wand, .wege, .abschluss, .band, .site-footer, .mobile-bar, .on-dark, .page-hero, .section-ziegel) :focus-visible {
+:is(.site-header, .held, .wand, .wege, .abschluss, .band, .site-footer, .mobile-bar, .on-dark, .page-hero) :focus-visible {
   outline-color: var(--focus);
 }
 
-.vergleich { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.5rem 1rem; background: var(--card); color: var(--ink); font-size: 0.95rem; font-weight: 600; }
-.vergleich a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--ink); border-radius: var(--radius); }
+.vergleich { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.4rem 0.75rem; background: var(--card); color: var(--ink); font-size: 0.95rem; font-weight: 600; }
+.vergleich a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border: 2px solid var(--ink); border-radius: var(--radius); }
+.vergleich button { min-height: 2.75rem; min-width: 2.75rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.vergleich button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--auf-farbe); }
+.vergleich-farben { display: inline-flex; align-items: center; gap: 0.35rem; }
 .vergleich a[aria-current] { background: var(--ink); color: var(--card); }
 .platzhalter {
   border: 2px dashed color-mix(in srgb, currentColor 55%, transparent);
@@ -142,20 +148,6 @@ h1, h2 { font-weight: 800; }
 .wand .platzhalter {
   color: color-mix(in srgb, var(--deep-ink) 90%, transparent);
 }
-
-/* Farbflächen: Ziegelrot aus der Altbauwand, Gelb aus der Dämmung */
-.section-ziegel { background: var(--ziegel); color: var(--deep-ink); }
-.section-sonne { background: var(--sonne); }
-.section.section-ziegel, .section.section-sonne,
-.section-ziegel + .section, .section-sonne + .section { border-top: 0; }
-.section-ziegel .ablauf-liste li { border-color: color-mix(in srgb, var(--deep-ink) 38%, transparent); }
-.section-ziegel .head-lead, .section-ziegel .ablauf-liste p { color: var(--deep-ink); }
-.section-ziegel .platzhalter { color: var(--deep-ink); }
-.section-ziegel .link-plain { color: var(--sonne-hell); }
-.section-ziegel .link-plain:hover { color: var(--deep-ink); }
-.section-sonne .ablauf-liste li, .section-sonne .ablauf-liste li:last-child { border-color: var(--ink); }
-.section-sonne .ablauf-liste p { color: var(--ink); }
-.section-sonne :focus-visible { outline-color: var(--ink); }
 
 /* ---------- buttons & links ---------- */
 .btn {
@@ -185,18 +177,18 @@ h1, h2 { font-weight: 800; }
 .btn-whatsapp {
   background: var(--wa);
   border-color: var(--wa);
-  color: var(--deep-ink);
+  color: var(--auf-farbe);
 }
 .btn-whatsapp:hover {
   background: var(--wa-hover);
   border-color: var(--wa-hover);
-  color: var(--deep-ink);
+  color: var(--auf-farbe);
 }
 
 .btn-ink {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--deep-ink);
+  color: var(--auf-farbe);
 }
 .btn-ink:hover { background: var(--accent); border-color: var(--accent); }
 
@@ -207,17 +199,17 @@ h1, h2 { font-weight: 800; }
 }
 .btn-light:hover { background: var(--paper); border-color: var(--paper); }
 
-.btn-sonne { background: var(--sonne); border-color: var(--sonne); color: var(--ink); }
-.btn-sonne:hover { background: var(--sonne-hell); border-color: var(--sonne-hell); }
+.btn-anfrage { background: var(--akzent); border-color: var(--akzent); color: var(--auf-farbe); }
+.btn-anfrage:hover { background: color-mix(in srgb, var(--akzent) 84%, black); border-color: color-mix(in srgb, var(--akzent) 84%, black); color: var(--auf-farbe); }
 
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--deep-ink); }
 
-:is(.held, .wege, .abschluss, .band, .mobile-nav, .on-dark, .page-hero, .section-ziegel) .btn-ghost {
+:is(.held, .wege, .abschluss, .band, .mobile-nav, .on-dark, .page-hero) .btn-ghost {
   color: var(--deep-ink);
   border-color: color-mix(in srgb, var(--deep-ink) 75%, transparent);
 }
-:is(.held, .wege, .abschluss, .band, .mobile-nav, .on-dark, .page-hero, .section-ziegel) .btn-ghost:hover {
+:is(.held, .wege, .abschluss, .band, .mobile-nav, .on-dark, .page-hero) .btn-ghost:hover {
   background: var(--deep-ink);
   color: var(--deep);
   border-color: var(--deep-ink);
@@ -632,8 +624,8 @@ h1, h2 { font-weight: 800; }
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--radius);
-  background: var(--sonne);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--accent);
 }
 .icon { width: 1.35rem; height: 1.35rem; }
 .svc-card .svc-icon {
@@ -726,10 +718,7 @@ h1, h2 { font-weight: 800; }
   padding: clamp(1.25rem, 2.2vw, 2rem);
   min-height: clamp(0rem, 20vw, 17rem);
 }
-.ablauf-schritte li:nth-child(1) { background: var(--deep); color: var(--deep-ink); }
-.ablauf-schritte li:nth-child(2) { background: var(--ziegel); color: var(--deep-ink); }
-.ablauf-schritte li:nth-child(3) { background: var(--karton); }
-.ablauf-schritte li:nth-child(4) { background: var(--card); }
+.ablauf-schritte li { background: var(--card); border-top: 3px solid var(--akzent); }
 .ablauf-schritte h3 { font-size: 1.6rem; }
 .ablauf-schritte .platzhalter { color: var(--ink); }
 
@@ -1017,7 +1006,8 @@ h1, h2 { font-weight: 800; }
    Dark contact band (Unterseiten)
    ============================================================ */
 .band {
-  background: var(--ziegel);
+  border-top: 1px solid var(--line);
+  background: var(--deep);
   color: var(--deep-ink);
   position: relative;
   overflow: hidden;
@@ -1342,8 +1332,8 @@ h1, h2 { font-weight: 800; }
   bottom: 0.85rem;
   padding: 0.45rem 0.75rem;
   border-radius: var(--radius);
-  background: var(--ziegel);
-  color: var(--deep-ink);
+  background: var(--akzent);
+  color: var(--auf-farbe);
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -1699,11 +1689,11 @@ h1, h2 { font-weight: 800; }
   color: var(--deep-ink);
   background: transparent;
 }
-.mobile-bar-wa { background: var(--wa); color: var(--deep-ink); }
+.mobile-bar-wa { background: var(--wa); color: var(--auf-farbe); }
 .mobile-bar-anfrage {
-  background: var(--sonne);
-  color: var(--ink);
-  border: 2px solid var(--sonne);
+  background: var(--akzent);
+  color: var(--auf-farbe);
+  border: 2px solid var(--akzent);
 }
 
 /* ============================================================
@@ -1867,3 +1857,20 @@ h1, h2 { font-weight: 800; }
 .svc-chip { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .nav-toggle { flex: none; }
 @media (max-height: 480px) { .mobile-bar, .site-header { position: static; } }
+
+/* Helle Flächen: nur das Titelfoto und der Fuß bleiben dunkel */
+:is(.site-header, .page-hero, .wand, .wege, .abschluss, .band, .mobile-bar) {
+  --deep: var(--paper);
+  --deep-ink: var(--ink);
+  --focus: var(--accent);
+}
+
+/* Fotos bleiben farbecht: neutraler Schatten statt grünem Schleier */
+.held { --deep: #1B201D; }
+.held .btn-whatsapp { background: var(--auf-farbe); border-color: var(--auf-farbe); color: var(--accent); }
+.held .btn-whatsapp:hover { background: var(--paper); border-color: var(--paper); }
+.anfrage-actions .btn-ink { background: transparent; border-color: var(--ink); color: var(--ink); }
+.anfrage-actions .btn-ink:hover { background: var(--ink); color: var(--auf-farbe); }
+.page-hero { background: var(--paper); padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem); min-height: 0; }
+.page-hero::before, .page-hero::after { content: none; }
+.page-hero + .section { border-top: 0; padding-top: clamp(1rem, 3vw, 2.5rem); }
