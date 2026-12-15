@@ -327,3 +327,6 @@
     gap: 1.25rem;
   }
 }
+@media (max-width: 620px) {
+  .arch-q-table, .arch-q-table tbody, .arch-q-table tr, .arch-q-table th, .arch-q-table td { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+}

@@ -1627,3 +1627,9 @@ h1, h2, h3, .big-phone, .inh-tel { letter-spacing: var(--display-enge); font-wei
 }
 /* Ohne Skript steht das Menü offen im Kopf und darf nicht mitlaufen */
 @media (scripting: none) { .site-header { position: static; } }
+/* Große Schrift (200 %): nichts ragt aus dem Bild */
+.faq-question { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.footer-bottom, .footer-bottom > *, .cta-inline-row, .cta-inline-row > * { min-width: 0; max-width: 100%; }
+.footer-legal { display: flex; flex-wrap: wrap; }
+.section .shell > * { min-width: 0; }
+.cta-inline-row .btn, .btn-ghost { max-width: 100%; white-space: normal; }

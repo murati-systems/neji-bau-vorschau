@@ -29,7 +29,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 12px 84px;
+  padding: 16px 12px 84px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
@@ -127,7 +127,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: 8px;
 }
 
 .wand-segment {
@@ -250,7 +250,7 @@
   .wand-inhalt {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 24px;
     grid-column: 2;
     grid-row: 1;
     align-self: center;
@@ -299,7 +299,7 @@ html:not(.wand-js) .wand-ebenen {
 }
 
 html:not(.wand-js) .wand-schritte {
-  gap: 14px;
+  gap: 16px;
 }
 
 html:not(.wand-js) .wand-schritt {
