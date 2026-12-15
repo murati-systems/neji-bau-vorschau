@@ -180,17 +180,10 @@
     var bahn = dialog.firstChild;
     var stand = dialog.querySelector("span");
     grossLinks.forEach(function (link) {
-      var klein = link.querySelector("img");
       var figur = document.createElement("figure");
-      var bild = new Image();
       var text = document.createElement("figcaption");
-      bild.loading = "lazy";
-      bild.width = klein.width;
-      bild.height = klein.height;
-      bild.alt = klein.alt;
-      bild.setAttribute("data-src", link.href);
       text.textContent = link.parentNode.querySelector("figcaption").textContent;
-      figur.append(bild, text);
+      figur.append(text);
       bahn.append(figur);
     });
     document.body.append(dialog);
@@ -199,8 +192,12 @@
     var zeige = function (nr) {
       aktuell = Math.max(0, Math.min(grossLinks.length - 1, nr));
       [aktuell - 1, aktuell, aktuell + 1].forEach(function (n) {
-        var b = bahn.children[n] && bahn.children[n].firstChild;
-        if (b && !b.src) b.src = b.getAttribute("data-src");
+        var figur = bahn.children[n];
+        if (!figur || figur.querySelector("img")) return;
+        var bild = new Image();
+        bild.alt = grossLinks[n].querySelector("img").alt;
+        bild.src = grossLinks[n].href;
+        figur.prepend(bild);
       });
       stand.textContent = aktuell + 1 + " von " + grossLinks.length;
       dialog.querySelector('[data-schritt="-1"]').disabled = aktuell === 0;
