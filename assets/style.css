@@ -1040,6 +1040,63 @@ h1, h2 { font-weight: 800; }
 }
 .owner-facts li.is-pending strong { color: var(--ink-soft); font-weight: 500; }
 
+/* Zwei Kennzahlen-Kästen (Erfahrung, eigener Betrieb) */
+.owner-facts li.owner-fact-hero {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.15rem;
+  padding: 1.15rem 1.25rem 1.2rem;
+  background: var(--deep);
+  color: var(--deep-ink);
+  border-color: var(--deep);
+  overflow: hidden;
+}
+.owner-facts li.owner-fact-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--akzent);
+}
+.owner-fact-hero .fact-pre {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--deep-ink) 78%, transparent);
+}
+.owner-facts .owner-fact-hero .fact-num {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-gewicht);
+  letter-spacing: var(--display-enge);
+  font-size: clamp(2.6rem, 5vw, 3.4rem);
+  line-height: 1;
+}
+.owner-fact-hero .fact-unit {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.owner-fact-hero .fact-label {
+  margin-top: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--deep-ink) 25%, transparent);
+  align-self: stretch;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+@media (max-width: 620px) {
+  .owner-facts.owner-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .owner-facts li:not(.owner-fact-hero) { grid-column: 1 / -1; }
+  .owner-facts li.owner-fact-hero { padding: 0.95rem 1rem 1rem; }
+}
+
 /* ============================================================
    Weiterführende Links & Einsatzgebiet / Städte
    ============================================================ */
